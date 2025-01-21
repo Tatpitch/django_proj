@@ -4,6 +4,11 @@ from timeit import default_timer
 
 
 def shop_index(request: HttpRequest):
+    """
+    функция для отображения запроса /shop
+    :param request: HttpRequest
+    :return: HttpResponse
+    """
     products = [
         {'name': 'milk', 'price': 200},
         {'name': 'bread', 'price': 100},
