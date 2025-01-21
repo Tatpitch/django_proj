@@ -1,0 +1,41 @@
+{% extends "shopapp/base.html" %}
+
+    {% block title %}
+        Shop index
+    {% endblock %}
+
+    {% block body %}
+        <div>
+        <h1>Hello Shop index</h1>
+        </div>
+        <div>
+            <h2>Unsorted list of products</h2>
+            <ul>
+                {% for product in products %}
+                    <li> {{ product.name|capfirst }} for R {{ product.price }} </li>
+                {% empty %}
+                    No products name
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h2>Sorted list of products</h2>
+            <ul>
+                {% for product in products|dictsort:"name" %}
+                    <li> {{ product.name|capfirst }} for R {{ product.price }} </li>
+                {% empty %}
+                    No products name
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            First item in list: {{ products|first }}
+        </div>
+        <div>
+            Time running: {{ time_running }}
+        </div>
+        <div>
+            <p>10 ramdom words:</p>
+            {% lorem 10 w random %}
+        </div>
+    {% endblock %}

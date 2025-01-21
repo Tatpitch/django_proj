@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>
+      {% block title %}
+        Base title
+      {% endblock %}
+    </title>
+</head>
+<body>
+  {% block body %}
+    Base body
+  {% endblock %}
+  {% comment %}
+  Permanent content base
+  {% endcomment %}
+  <div>
+    <h2>Now is {% now 'H:i' %}</h2>
+  </div>
+  <div>
+    {% now 'l' as current_weekday %}
+    <h2> Current weekday is {{ current_weekday }} </h2>
+  </div>
+</body>
+</html>
