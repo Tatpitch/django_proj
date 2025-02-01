@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpRequest
 from timeit import default_timer
-from .models import Product
+from .models import Product, Order
 
 
 def shop_index(request: HttpRequest):
@@ -23,9 +23,19 @@ def shop_index(request: HttpRequest):
 
 def list_products(request: HttpRequest):
     """
-        функция для отображения запроса /product
+        функция для отображения запроса /products
         :param request: HttpRequest
         :return: HttpResponse
         """
     context = {"products": Product.objects.all()}
     return render(request,"shopapp/products-list.html", context=context)
+
+
+def list_orders(request: HttpRequest):
+    """
+            функция для отображения запроса /orders
+            :param request: HttpRequest
+            :return: HttpResponse
+            """
+    context = {"orders": Order.objects.select_related("user").all()}
+    return render(request,"shopapp/orders-list.html", context=context)
