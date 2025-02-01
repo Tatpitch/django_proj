@@ -15,14 +15,14 @@
                     <h3>Order by {% firstof order.user.first_name order.user.username %}</h3>
                     <p>Delivery address: {{ order.delivery_address }}</p>
                     <p>Promocode: {{ order.promocode }}</p>
-<!--                    <div>-->
-<!--                        Products in order:-->
-<!--                            <ul>-->
-<!--                                {% for product in order.products.all %}-->
-<!--                                    <li>{{ product.name }} for ${{ product.price }}</li>-->
-<!--                                {% endfor %}-->
-<!--                            </ul>-->
-<!--                    </div>-->
+                    <div>
+                        Products in order:
+                            <ul>
+                                {% for product in order.products.all %}
+                                    <li>{{ product.name }} for ${{ product.price }}</li>
+                                {% endfor %}
+                            </ul>
+                    </div>
                 </div>
                 {% endfor %}
             </div>
