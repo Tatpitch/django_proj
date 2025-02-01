@@ -18,4 +18,4 @@ class Command(BaseCommand):
         for product_name in products_names:
             product, created = Product.objects.get_or_create(name=product_name)
             self.stdout.write(f"Create product {product.name}")
-        self.stdout.write(self.style.SUCCESS("Products create suc"))
+        self.stdout.write(self.style.SUCCESS("Products create successfully"))
