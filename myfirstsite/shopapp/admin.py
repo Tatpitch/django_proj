@@ -35,14 +35,14 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
     """
     класс для подключения к адм панели модели пользователя Product
     """
-    # actions = [
-    #     mark_archived,
-    #     mark_unarchived,
-    #     "export_csv",
-    # ]
-    # inlines = [
-    #     OrderInline,
-    # ]
+    actions = [
+        mark_archived,
+        mark_unarchived,
+        "export_csv",
+    ]
+    inlines = [
+        OrderInline,
+    ]
     list_display = "pk", "name", "price", "discount", "description_short", "archived"
     list_display_links = "pk", "name"
     ordering = "-price",
