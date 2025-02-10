@@ -6,28 +6,28 @@ from .models import Product, Order
 from .admin_mixins import ExportAsCSVMixin
 
 
-# class OrderInline(admin.TabularInline):
-#     """
-#     Модель для вывода связанных заказов выбранного продукта
-#     (отображение связи «ко многим» на странице модели)
-#     """
-#     model = Product.orders.through
-#
-#
-# @admin.action(description="Archive product")
-# def mark_archived(modeladmin: admin.ModelAdmin, request: HttpRequest, queryset: QuerySet):
-#     """
-#     Пользовательское действие для установления archived=True для группы продуктов
-#     """
-#     queryset.update(archived=True)
-#
-#
-# @admin.action(description="Unarchive product")
-# def mark_unarchived(modeladmin: admin.ModelAdmin, request: HttpRequest, queryset: QuerySet):
-#     """
-#     Пользовательское действие для установления archived=False для группы продуктов
-#     """
-#     queryset.update(archived=False)
+class OrderInline(admin.TabularInline):
+    """
+    Модель для вывода связанных заказов выбранного продукта
+    (отображение связи «ко многим» на странице модели)
+    """
+    model = Product.orders.through
+
+
+@admin.action(description="Archive product")
+def mark_archived(modeladmin: admin.ModelAdmin, request: HttpRequest, queryset: QuerySet):
+    """
+    Пользовательское действие для установления archived=True для группы продуктов
+    """
+    queryset.update(archived=True)
+
+
+@admin.action(description="Unarchive product")
+def mark_unarchived(modeladmin: admin.ModelAdmin, request: HttpRequest, queryset: QuerySet):
+    """
+    Пользовательское действие для установления archived=False для группы продуктов
+    """
+    queryset.update(archived=False)
 
 
 @admin.register(Product)
