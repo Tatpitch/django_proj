@@ -83,10 +83,20 @@ class OrderAdmin(admin.ModelAdmin):
     ]
 
     def get_queryset(self, request):
+        """
+        метод оптимизирующий подгрузки польователей и продуктов для заказов
+        :param request:
+        :return:
+        """
         return Order.objects.select_related("user").prefetch_related("products")
 
 
     def user_verbose(self, obj: Order) -> str:
+        """
+        метод для вывода или first_name или username пользователя
+        :param obj:
+        :return:
+        """
         return obj.user.first_name or obj.user.username
 
 
