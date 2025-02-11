@@ -43,7 +43,7 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
     inlines = [
         OrderInline,
     ]
-    list_display = "pk", "name", "price", "discount", "description_short", "archived"
+    list_display = "pk", "name", "price", "discount", "description_short", "archived", "vegan_product"
     list_display_links = "pk", "name"
     ordering = "-price",
     search_fields = "name", "price", "description"
@@ -51,9 +51,9 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
         (None, {"fields": ("name", "description")}),
         ("Price options", {"fields": ("price", "discount"),
                         "classes": ("collapse", "wide"),}),
-        ("Extra options", {"fields": ("archived",),
+        ("Extra options", {"fields": ("archived", "vegan_product"),
                            "classes": ("collapse",),
-                           "description": ("Extra options. Field archived for soft delete")}),
+                           "description": ("Extra options. Field archived for soft delete. Maek vegan products")}),
     ]
 
     def description_short(self, obj: Product) -> str:
