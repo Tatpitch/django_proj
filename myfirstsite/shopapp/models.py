@@ -6,12 +6,19 @@ class Product(models.Model):
     '''
     Класс, описывающий свойства продукта
     '''
+    class Meta:
+        ordering = ["price"]
     name = models.CharField(max_length=100)
     description = models.TextField(null=True, blank=True)
     price = models.DecimalField(default=0, max_digits=8,decimal_places=2)
     discount = models.PositiveSmallIntegerField(default=0)
     create_at = models.DateTimeField(auto_now_add=True)
     vegan_product = models.BooleanField(default=False)
+    archived = models.BooleanField(default=False)
+
+
+    def __str__(self) -> str:
+        return f"Product (id={self.id}, name={self.name})"
 
 
 class Order(models.Model):
@@ -19,4 +26,4 @@ class Order(models.Model):
     promocode = models.CharField(max_length=20, null=False, blank=True)
     create_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.PROTECT)
-    products = models.ManyToManyField(Product, related_name="order")
+    products = models.ManyToManyField(Product, related_name="orders")
