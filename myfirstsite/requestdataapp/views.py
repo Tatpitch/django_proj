@@ -41,5 +41,3 @@ def handel_file_upload(request: HttpRequest) -> HttpResponse:
 
             return render(request, "requestdataapp/info-message.html", context=context)
     return render(request, "requestdataapp/file-upload.html")
-
-

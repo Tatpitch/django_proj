@@ -34,6 +34,9 @@ class CountRequestsMiddleware:
         print("got", self.exceptions_count, "exceptions so far")
 
 class TrottlingMiddleware:
+    """
+    класс middleware для контроля частоты запросов с одного ip адреса
+    """
     def __init__(self, get_response):
         self.get_response = get_response
         self.request_time = {}
