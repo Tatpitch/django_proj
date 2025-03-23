@@ -16,4 +16,7 @@
           <p>Description: {% firstof product.description 'no description' %}</p>
         {% endfor %}
       </div>
+      <div>
+          <a href="{% url 'shopapp:product_create' %}">Create a new produt</a>
+      </div>
     {% endblock %}
