@@ -1,7 +1,8 @@
-from django.shortcuts import render
-from django.http import HttpRequest
+from django.shortcuts import render, redirect, reverse
+from django.http import HttpRequest, HttpResponse
 from timeit import default_timer
 from .models import Product, Order
+from .forms import ProductForm, OrderForm
 
 
 def shop_index(request: HttpRequest):
@@ -29,6 +30,22 @@ def list_products(request: HttpRequest):
         """
     context = {"products": Product.objects.all()}
     return render(request,"shopapp/products-list.html", context=context)
+
+
+def create_product(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        # новый экземпляр формы при post запосе. Заполняется данными из запроса
+        form = ProductForm(request.POST)
+        if form.is_valid():
+            form.save()
+            url = reverse("shopapp:products_list")
+            return redirect(url)
+    else:
+        form = ProductForm()
+        context = {
+            "form": form,
+        }
+        return render(request, "shopapp/create-product.html", context=context)
 
 
 def list_orders(request: HttpRequest):
