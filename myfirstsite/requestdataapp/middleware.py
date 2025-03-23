@@ -47,7 +47,7 @@ class TrottlingMiddleware:
         if ip_request in self.request_time:
             last_request_time = self.request_time[ip_request]
             # ограничение на 1 запрос в 7 сек
-            if current_time - last_request_time < 7:
-                return HttpResponse("Очень частые запросы. повторить через 7 сек")
+            # if current_time - last_request_time < 7:
+            #     return HttpResponse("Очень частые запросы. повторить через 7 cек")
         self.request_time[ip_request] = current_time
         return self.get_response(request)

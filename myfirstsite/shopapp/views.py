@@ -22,7 +22,7 @@ def shop_index(request: HttpRequest):
     return render(request, "shopapp/shop-index.html", context=context)
 
 
-def list_products(request: HttpRequest):
+def list_products(request: HttpRequest) -> HttpResponse:
     """
         функция для отображения запроса /products
         :param request: HttpRequest
@@ -33,8 +33,13 @@ def list_products(request: HttpRequest):
 
 
 def create_product(request: HttpRequest) -> HttpResponse:
+    """
+    Фунция для создания нового продукта
+    :param request: HttpRequest
+    :return: HttpResponse
+    """
     if request.method == "POST":
-        # новый экземпляр формы при post запосе. Заполняется данными из запроса
+        # новый экземпляр формы при post запосе. Заполняется данными из запроса (заполненной формы)
         form = ProductForm(request.POST)
         if form.is_valid():
             form.save()
