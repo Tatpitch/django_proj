@@ -22,6 +22,9 @@ class Product(models.Model):
 
 
 class Order(models.Model):
+    '''
+        Класс, описывающий свойства заказа
+        '''
     delivery_address = models.TextField(null=True, blank=True)
     promocode = models.CharField(max_length=20, null=False, blank=True)
     create_at = models.DateTimeField(auto_now_add=True)

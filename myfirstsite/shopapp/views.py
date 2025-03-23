@@ -34,7 +34,7 @@ def list_products(request: HttpRequest) -> HttpResponse:
 
 def create_product(request: HttpRequest) -> HttpResponse:
     """
-    Фунция для создания нового продукта
+    Фунция для создания нового продукта из заполненной на странице формы
     :param request: HttpRequest
     :return: HttpResponse
     """
@@ -65,7 +65,7 @@ def list_orders(request: HttpRequest):
 
 def create_order(request: HttpRequest) -> HttpResponse:
     """
-    Фунция для создания нового заказа
+    Фунция для создания нового заказа из заполненной на странице формы
     :param request: HttpRequest
     :return: HttpResponse
     """
