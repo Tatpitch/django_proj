@@ -61,3 +61,24 @@ def list_orders(request: HttpRequest):
             """
     context = {"orders": Order.objects.select_related("user").prefetch_related("products").all()}
     return render(request,"shopapp/orders-list.html", context=context)
+
+
+def create_order(request: HttpRequest) -> HttpResponse:
+    """
+    Фунция для создания нового заказа
+    :param request: HttpRequest
+    :return: HttpResponse
+    """
+    if request.method == "POST":
+        # новый экземпляр формы при post запосе. Заполняется данными из запроса (заполненной формы)
+        form = OrderForm(request.POST)
+        if form.is_valid():
+            form.save()
+            url = reverse("shopapp:orders_list")
+            return redirect(url)
+    else:
+        form = OrderForm()
+        context = {
+            "form": form,
+        }
+        return render(request, "shopapp/create-order.html", context=context)

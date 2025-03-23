@@ -29,4 +29,7 @@
         {% else %}
             No orders yet
         {% endif %}
+        <div>
+          <a href="{% url 'shopapp:order_create' %}">Create a new order</a>
+      </div>
     {% endblock %}
