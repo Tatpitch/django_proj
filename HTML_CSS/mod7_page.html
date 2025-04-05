@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+    <head>
+        <title>Размеры и отступы</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?
+        family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" type="text/css" href="styles.css">
+
+         <script>
+            document.addEventListener("DOMContentLoaded",  function(){
+                var container = document.querySelector(' .popup-container');
+                var popupButtons = document.querySelectorAll('.open-popup');
+                for (let i = 0; i < popupButtons.length; i++) {
+                    popupButtons[i].addEventListener('click',  function() {
+                        container.style.display = 'flex';
+                });
+            }
+
+            container.addEventListener('click',  function(event) {
+                if(event.target == container) {
+                    container.style.display = 'none';
+                    }
+               });
+        });
+        </script>
+    </head>
+    <body>
+        <div class="popup-container">
+            <form class="popup">
+                <input type="text" placeholder="Введите Ваше имя:">
+                <input type="email" placeholder="Введите Ваш email:">
+                <button class="light-button">Отправить</button>
+            </form>
+         </div>
+        <header>
+            <div class="fixed-container">
+                <div>
+                    <a class="header-links" href="#">Услуги</a>
+                    <a class="header-links" href="#">Потрфолио</a>
+                    <a class="header-links" href="#">Стоимость</a>
+                </div>
+                <div>
+                    <span>+7909999-55-44</span>
+                    <button class="light-button open-popup">Заказать звонок</button>
+                </div>
+            </div>
+        </header>
+        <section class="first-block">
+            <div class="fixed-container">
+                <h1>Дмитрий Алексеев</h1>
+                 <p>Frontend-разработчик и веб-верстальщик</p>
+                <button class="dark-button  open-popup">узнать больше</button>
+            </div>
+        </section>
+        <section>
+            <div class="fixed-container">
+            <h2>Что я делаю</h2>
+            <div class="services">
+                <div>
+                    <img src="./img/1.png" alt="">
+                    <p>Верстка ландинг-страниц и сайтов любой сложности</p>
+                </div>
+                <div>
+                    <img src="./img/2.png" alt="text">
+                    <p>Адаптивная верстка под все браузеры и устройства</p>
+                </div>
+                <div>
+                    <img src="./img/3.png" alt="text">
+                    <p>Frontend-разработка и программирование</p>
+                </div>
+                <div>
+                    <img src="./img/4.png" alt="text">
+                    <p>Исправление и доработка существующей верстки</p>
+                </div>
+            </div>
+                <button class="light-button  open-popup">Узнать стоимость</button>
+            </div>
+        </section>
+        <section>
+            <div class="fixed-container">
+                <h2>Примеры работ</h2>
+                <div class="examples">
+                    <div>
+                        <img src="./img/e1.png" alt="">
+                        Сайт психолога Веры Антоновой
+                    </div>
+                    <div>
+                        <img src="./img/e2.png" alt="">
+                        Сайт магазина детской одежды
+                    </div>
+                    <div>
+                        <img src="./img/e3.png" alt="">
+                        Сайт магазина "Рыболов"
+                    </div>
+                </div>
+            <button class="light-button  open-popup">Узнать подробности</button>
+            </div>
+        </section>
+        <section>
+            <div  class="price-info">
+                <div class="fixed-container">
+                    <h2>Адаптивная верстка под все устройства и браузеры от 1000 ₽ всего за 4 часа.*</h2>
+                    <p>*Срок и стоимость могут отличаться от заявленных и рассчитываются индивидуально, в зависимости от сложности задач.</p>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <div class="fixed-container">
+                <div class="footer_info">
+                    <a href="#">Услуги</a>
+                    <a href="#">Потрфолио</a>
+                    <a href="#">Стоимость</a>
+                </div>
+                <div  class="footer_info">
+                    <span>dmitry@alekseev.com</span>
+                    <span>+7909999-55-44</span>
+                </div>
+                <div   class="footer_info">
+                    <button class="light-button open-popup">Заказать звонок</button>
+                    <div class="footer_logo">
+                        <img src="./img/fb.png" alt="">
+                        <img src="./img/vk.png" alt="">
+                        <img src="./img/you.png" alt="">
+                        <img src="./img/telegram.png" alt="">
+                        <img src="./img/inst.png" alt="">
+                    </div>
+                </div>
+        </footer>
+    </body>
+</html>

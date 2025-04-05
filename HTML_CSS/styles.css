@@ -1,0 +1,171 @@
+     * {
+        font-family: 'Roboto', sans-serif;
+      }
+    html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f6f7f9;
+        }
+    header {
+       height: 100px;
+       padding: 0 40px;
+    }
+    /* сверху и снизу по 0, а по краям по 40*/
+
+    header > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      a {
+        color: black;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 20px 0px
+      }
+      h2 {
+        font-size: 150%;
+      }
+    .fixed-container {
+        max-width: 900px;
+        height: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        }
+
+      .header-links {
+      margin-right: 15px;
+      }
+     section {
+       padding: 40px;
+    }
+    .first-block {
+        height: 400px;
+    }
+    .first-block > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background-image: url('./img/man.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: right center;
+    }
+    .first-block p {
+    margin: 10px 0px 24px;
+    }
+
+    .services {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+    }
+    .services > div {
+        width: 180px;
+        font-size: 0.7rem;
+    }
+    .services img {
+        width: 130px;
+        margin-bottom: 20px;
+         }
+      .examples {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+
+    }
+    .examples > div {
+        width: 280px;
+        font-size: 0.7rem;
+        }
+
+    .examples img {
+        width: 280px;
+        margin-bottom: 20px;
+    }
+    .price-info {
+          color: white;
+         }
+     .price-info > div {
+    display: flex;
+    max-width: 900px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #3d52fe;
+    padding: 0px 40px;
+
+    }
+    .price-info h2 p {
+     width: 50%;
+    }
+     .price-info p {
+     font-size: 0.7rem;
+    }
+    .light-button {
+        border: 1px solid black;
+        background-color: transparent;
+        margin-left: 10px;
+         }
+       .dark-button {
+        border: 1px solid #3d52fe;
+        background-color: #3d52fe;
+
+        color: white;
+    }
+    button {
+         padding: 10px 30px;
+         cursor: pointer;
+         border-radius: 5px;
+    }
+    footer {
+    height: 80px;
+     padding: 30px;
+    }
+   footer > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+    .footer_info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        height: 100%
+      }
+      .footer_info img {
+        height: 15px;
+        padding: 0px 10px;
+         }
+       .footer_info > div {
+        display: flex;
+         justify-content: space-between;
+        align-items: center;
+        padding: 15px 0px
+         }
+    .popup-container {
+        background-color: #00000b3;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+    .popup {
+        background-color: white;
+        width: 300px;
+        height: 300px;
+        padding: 30px;
+        border-radius: 5px;
+       }
+       .popup input {
+       margin: 20px 0px;
+       }
