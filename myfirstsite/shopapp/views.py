@@ -37,14 +37,10 @@ class ProductsListView(ListView):
     context_object_name = "products"
 
 
-def list_products(request: HttpRequest) -> HttpResponse:
-    """
-        функция для отображения запроса /products
-        :param request: HttpRequest
-        :return: HttpResponse
-        """
-    context = {"products": Product.objects.all()}
-    return render(request,"shopapp/products-list.html", context=context)
+class ProductDetailView(DetailView):
+    template_name = "shopapp/product-details.html"
+    model = Product
+    context_object_name = "product"
 
 
 def create_product(request: HttpRequest) -> HttpResponse:
