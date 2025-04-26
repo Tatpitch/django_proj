@@ -1,5 +1,14 @@
 from django.shortcuts import render, redirect, reverse
 from django.http import HttpRequest, HttpResponse
+from django.urls import reverse_lazy
+from django.views.generic import (
+    TemplateView,
+    ListView,
+    DetailView,
+    CreateView,
+    UpdateView,
+    DeleteView,
+    )
 from timeit import default_timer
 from .models import Product, Order
 from .forms import ProductForm, OrderForm
@@ -20,6 +29,12 @@ def shop_index(request: HttpRequest):
     ]
     context = {"time_running": default_timer(), "products": products}
     return render(request, "shopapp/shop-index.html", context=context)
+
+
+class ProductsListView(ListView):
+    template_name = "shopapp/products-list.html"
+    queryset = Product.objects.filter(archived=False)
+    context_object_name = "products"
 
 
 def list_products(request: HttpRequest) -> HttpResponse:
