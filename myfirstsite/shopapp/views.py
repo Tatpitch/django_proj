@@ -32,20 +32,35 @@ def shop_index(request: HttpRequest):
 
 
 class ProductsListView(ListView):
+    """
+    Класс для вывода списка всех неархивированных продуктов из БД
+    """
     template_name = "shopapp/products-list.html"
     queryset = Product.objects.filter(archived=False)
     context_object_name = "products"
 
 
 class ProductDetailView(DetailView):
+    """
+    Класс для отображения детальной информации о выбранном продукте
+    """
     template_name = "shopapp/product-details.html"
     model = Product
     context_object_name = "product"
 
 
+class ProductCreateView(CreateView):
+    """
+    Класс для создания нового продукта
+    """
+    model = Product
+    fields = "name", "price", "description", "discount"
+    success_url = reverse_lazy("shopapp:products_list")
+
+
 def create_product(request: HttpRequest) -> HttpResponse:
     """
-    Фунция для создания нового продукта из заполненной на странице формы
+    Функция для создания нового продукта из заполненной на странице формы
     :param request: HttpRequest
     :return: HttpResponse
     """
