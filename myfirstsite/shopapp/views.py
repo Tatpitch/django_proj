@@ -58,6 +58,20 @@ class ProductCreateView(CreateView):
     success_url = reverse_lazy("shopapp:products_list")
 
 
+class ProductUpdateView(UpdateView):
+    """
+    Класс для изменения выбранного продукта
+    """
+    model = Product
+    fields = "name", "price", "description", "discount"
+    template_name_suffix = "_update_form"
+    def get_success_url(self):
+        return reverse(
+            "shopapp:product_details",
+            kwargs={"pk": self.object.pk}
+        )
+
+
 def create_product(request: HttpRequest) -> HttpResponse:
     """
     Функция для создания нового продукта из заполненной на странице формы

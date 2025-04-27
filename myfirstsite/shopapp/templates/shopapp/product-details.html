@@ -15,7 +15,9 @@
           <div>Discount: {% firstof product.discount 'no discount' %}</div>
           <div>Archived: {{ product.archived }}</div>
       </div>
-
+         <div>
+          <a href="{% url 'shopapp:product_update' pk=product.pk %}">Product update</a>
+        </div>
         <div>
           <a href="{% url 'shopapp:products_list' %}">Back products list</a>
         </div>
