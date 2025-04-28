@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, reverse
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.views.generic import (
     TemplateView,
@@ -70,6 +70,19 @@ class ProductUpdateView(UpdateView):
             "shopapp:product_details",
             kwargs={"pk": self.object.pk}
         )
+
+
+class ProductDeleteView(DeleteView):
+    """
+    Класс дла архивирования продукта
+    """
+    model = Product
+    success_url = reverse_lazy("shopapp:products_list")
+    def form_valid(self, form):
+        success_url = self.get_success_url()
+        self.object.archived = True
+        self.object.save()
+        return HttpResponseRedirect(success_url)
 
 
 def create_product(request: HttpRequest) -> HttpResponse:
