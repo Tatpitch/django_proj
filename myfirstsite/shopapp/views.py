@@ -128,12 +128,24 @@ class OrderUpdateView(UpdateView):
 
 class OrderCreateView(CreateView):
     """
-    Класс для создания нового заказа
+     Класс для создания нового заказа из заполненной на странице формы
     """
     model = Order
     fields = "delivery_address", "promocode", "user", "products"
     success_url = reverse_lazy("shopapp:orders_list")
 
+
+class OrderDeleteView(DeleteView):
+    """
+    Класс дла удаления выбранного заказа
+    """
+    model = Order
+    success_url = reverse_lazy("shopapp:orders_list")
+    # def form_valid(self, form):
+    #     success_url = self.get_success_url()
+    #     self.object.archived = True
+    #     self.object.save()
+    #     return HttpResponseRedirect(success_url)
 
 def create_product(request: HttpRequest) -> HttpResponse:
     """
