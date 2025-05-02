@@ -85,6 +85,22 @@ class ProductDeleteView(DeleteView):
         return HttpResponseRedirect(success_url)
 
 
+class OrdersListView(ListView):
+    queryset = (
+        Order.objects
+        .select_related("user")
+        .prefetch_related("products")
+    )
+
+
+class OrderDetailView(DetailView):
+    queryset = (
+        Order.objects
+        .select_related("user")
+        .prefetch_related("products")
+    )
+
+
 def create_product(request: HttpRequest) -> HttpResponse:
     """
     Функция для создания нового продукта из заполненной на странице формы
