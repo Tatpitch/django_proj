@@ -106,6 +106,7 @@ class OrderDetailView(DetailView):
         .prefetch_related("products")
     )
 
+
 class OrderUpdateView(UpdateView):
     """
     Класс для изменения выбранного заказа
@@ -123,6 +124,15 @@ class OrderUpdateView(UpdateView):
             "shopapp:order_details",
             kwargs={"pk": self.object.pk}
         )
+
+
+class OrderCreateView(CreateView):
+    """
+    Класс для создания нового заказа
+    """
+    model = Order
+    fields = "delivery_address", "promocode", "user", "products"
+    success_url = reverse_lazy("shopapp:orders_list")
 
 
 def create_product(request: HttpRequest) -> HttpResponse:
