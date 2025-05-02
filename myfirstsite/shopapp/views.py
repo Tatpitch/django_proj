@@ -86,6 +86,9 @@ class ProductDeleteView(DeleteView):
 
 
 class OrdersListView(ListView):
+    """
+    Класс для отображения списка заказов
+    """
     queryset = (
         Order.objects
         .select_related("user")
@@ -94,11 +97,32 @@ class OrdersListView(ListView):
 
 
 class OrderDetailView(DetailView):
+    """
+    Класс для отображения деталей выбранного заказа
+    """
     queryset = (
         Order.objects
         .select_related("user")
         .prefetch_related("products")
     )
+
+class OrderUpdateView(UpdateView):
+    """
+    Класс для изменения выбранного заказа
+    """
+    # model = Order
+    queryset = (
+        Order.objects
+        .select_related("user")
+        .prefetch_related("products")
+    )
+    fields = "delivery_address", "promocode", "user", "products"
+    template_name_suffix = "_update_form"
+    def get_success_url(self):
+        return reverse(
+            "shopapp:order_details",
+            kwargs={"pk": self.object.pk}
+        )
 
 
 def create_product(request: HttpRequest) -> HttpResponse:
