@@ -25,5 +25,4 @@ urlpatterns = [
     path("orders/<int:pk>/", OrderDetailView.as_view(), name="order_details"),
     path("orders/update/<int:pk>/", OrderUpdateView.as_view(), name="order_update"),
     path("orders/<int:pk>/delete/", OrderDeleteView.as_view(), name="order_delete"),
-    # path("orders/create/", create_order, name="order_create"),
-]
+    ]
