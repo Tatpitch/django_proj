@@ -8,11 +8,14 @@
         <div>
         <h1>List orders:</h1>
         </div>
-        {% if orders %}
+        {% if object_list %}
             <div>
-                {% for order in orders %}
+                {% for order in object_list %}
                 <div>
-                    <h3>Order by {% firstof order.user.first_name order.user.username %}</h3>
+                     <p><a href="{% url 'shopapp:order_details' pk=order.pk %}"
+                    >Details order #{{ order.pk }}:</a></p>
+                    <p>Order with id # {{ order.pk }} by
+                        <strong>{% firstof order.user.first_name order.user.username %}</strong></p>
                     <p>Delivery address: {{ order.delivery_address }}</p>
                     <p>Promocode: {{ order.promocode }}</p>
                     <div>
@@ -31,5 +34,5 @@
         {% endif %}
         <div>
           <a href="{% url 'shopapp:order_create' %}">Create a new order</a>
-      </div>
+        </div>
     {% endblock %}
