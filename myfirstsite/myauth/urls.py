@@ -2,15 +2,15 @@ from django.contrib.auth.views import LoginView
 from django.urls import path
 
 
-# from .views import (
-#             login_view,
-#             set_cookie_view,
-#             get_cookie_view,
-#             set_session_view,
-#             get_session_view,
-#             logout_view,
-#             MyLogoutView,
-#                     )
+from .views import (
+            # login_view,
+            # set_cookie_view,
+            # get_cookie_view,
+            # set_session_view,
+            # get_session_view,
+            logout_view,
+            MyLogoutView,
+                    )
 
 app_name = 'myauth'
 urlpatterns = [
@@ -19,4 +19,5 @@ urlpatterns = [
         template_name="myauth/login.html",
         redirect_authenticated_user=True,),
          name="login"),
+    path("logout/", logout_view, name="logout"),
     ]
