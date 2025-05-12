@@ -5,8 +5,8 @@ from django.urls import path
 from .views import (
             set_cookie_view,
             get_cookie_view,
-            # set_session_view,
-            # get_session_view,
+            set_session_view,
+            get_session_view,
             logout_view,
             MyLogoutView,
                     )
@@ -21,4 +21,6 @@ urlpatterns = [
     path("logout/", logout_view, name="logout"),
     path("cookie/get", get_cookie_view, name="qookie-get"),
     path("cookie/set", set_cookie_view, name="qookie-set"),
+    path("session/get", get_session_view, name="session-get"),
+    path("session/set", set_session_view, name="session-set"),
     ]

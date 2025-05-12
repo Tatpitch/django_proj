@@ -16,13 +16,20 @@ class MyLogoutView(LogoutView):
 
 def set_cookie_view(request: HttpRequest) -> HttpResponse:
     response = HttpResponse("Cookie set")
-    response.set_cookie("fizz", "buzz", max_age=3600)
+    response.set_cookie("auto", "bus", max_age=3600)
     return response
 
 
 def get_cookie_view(request: HttpRequest) -> HttpResponse:
-    value = request.COOKIES.get("fizz", "default cookie")
+    value = request.COOKIES.get("auto", "default cookie")
     return HttpResponse(f"Cookie value: {value!r}")
 
 
+def set_session_view(request: HttpRequest) -> HttpResponse:
+    request.session["fog"] = "inhead"
+    return HttpResponse("Sessiom set")
+
+def get_session_view(request: HttpRequest) -> HttpResponse:
+    value = request.session.get("fog", "default session")
+    return HttpResponse(f"Session value: {value!r}")
 
