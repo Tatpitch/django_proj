@@ -18,6 +18,7 @@ urlpatterns = [
         template_name="myauth/login.html",
         redirect_authenticated_user=True,),
          name="login"),
+    # path("logout/", MyLogoutView.as_view(), name="logout"),
     path("logout/", logout_view, name="logout"),
     path("cookie/get", get_cookie_view, name="qookie-get"),
     path("cookie/set", set_cookie_view, name="qookie-set"),
