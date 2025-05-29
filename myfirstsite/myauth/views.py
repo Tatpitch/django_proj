@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect, reverse
 from django.http import HttpResponse, HttpRequest
 from django.contrib.auth import logout
 from django.urls import reverse_lazy
+from .models import Profile
 
 
 def logout_view(request: HttpRequest):
