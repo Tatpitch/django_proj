@@ -1,0 +1,12 @@
+{% extends "myauth/base.html" %}
+
+{% block title %}
+       Logout
+{% endblock %}
+
+{% block body %}
+    <form method="POST">
+    {% csrf_token %}
+    <button type="button">Logout</button>
+    </form>
+ {% endblock %}

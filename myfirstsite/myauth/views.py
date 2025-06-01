@@ -1,14 +1,32 @@
+from django.contrib import messages
 from django.contrib.auth.views import LogoutView
 from django.shortcuts import render, redirect, reverse
 from django.http import HttpResponse, HttpRequest
 from django.contrib.auth import logout
 from django.urls import reverse_lazy
+from django.views.generic import TemplateView, CreateView
 from .models import Profile
+
+
+class AboutMeViews(TemplateView):
+    """
+    Класс для просмотра информации о пользователе
+    """
+    template_name = "myauth/about-me.html"
 
 
 def logout_view(request: HttpRequest):
     logout(request)
     return  redirect(reverse("myauth:login"))
+
+# def logout_1(request):
+#     if request.method == 'POST':
+#         messages.success(
+#             request, "Awesome! You have been logged out successfully!")
+#         return LogoutView.as_view(next_page='myauth:login')(request)
+#     else:
+#         return render(request, 'myauth/logout.html')
+
 
 
 class MyLogoutView(LogoutView):
