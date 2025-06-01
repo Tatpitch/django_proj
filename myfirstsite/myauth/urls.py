@@ -9,7 +9,8 @@ from .views import (
             get_session_view,
             logout_view,
             MyLogoutView,
-            AboutMeViews
+            AboutMeViews,
+            RegisterViews
                     )
 
 app_name = 'myauth'
@@ -22,6 +23,7 @@ urlpatterns = [
     # path("logout/", LogoutView.as_view(template_name="myauth/logout.html",), name="logout"),
     path("logout/", logout_view, name="logout"),
     path("about_me/", AboutMeViews.as_view(), name="about-me"),
+    path("register/", RegisterViews.as_view(), name="register"),
     path("cookie/get", get_cookie_view, name="qookie-get"),
     path("cookie/set", set_cookie_view, name="qookie-set"),
     path("session/get", get_session_view, name="session-get"),
