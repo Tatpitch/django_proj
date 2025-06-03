@@ -9,6 +9,7 @@ from django.views.generic import (
     UpdateView,
     DeleteView,
     )
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from timeit import default_timer
 from .models import Product, Order
 from .forms import ProductForm, OrderForm
@@ -49,10 +50,11 @@ class ProductDetailView(DetailView):
     context_object_name = "product"
 
 
-class ProductCreateView(CreateView):
+class ProductCreateView(PermissionRequiredMixin, CreateView):
     """
     Класс для создания нового продукта
     """
+    permission_required = "shopapp.add_product"
     model = Product
     fields = "name", "price", "description", "discount"
     success_url = reverse_lazy("shopapp:products_list")
