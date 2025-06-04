@@ -56,8 +56,12 @@ class ProductCreateView(PermissionRequiredMixin, CreateView):
     """
     permission_required = "shopapp.add_product"
     model = Product
+    # поля, которые заполнят пользователь
     fields = "name", "price", "description", "discount"
     success_url = reverse_lazy("shopapp:products_list")
+    def form_valid(self, form):
+        form.instance.create_by = self.request.user   # связать создаваемый продукт с текущим пользователем
+        return super().form_valid(form)
 
 
 class ProductUpdateView(UpdateView):
