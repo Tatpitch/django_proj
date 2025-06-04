@@ -13,6 +13,11 @@
         <p>Last name: {{ user.last_name }}</p>
         <p>Email: {{ user.email }}</p>
         <p>Bio: {{ user.profiles.bio }}</p>
+        {% if perms.shopapp.add_product %}
+            <p>Can add new product</p>
+        {% else %}
+            <p>Can't add new product</p>
+        {% endif %}
     {% else %}
         <h2>User anonymous</h2>
     {% endif %}
