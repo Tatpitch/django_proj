@@ -20,7 +20,7 @@ urlpatterns = [
         template_name="myauth/login.html",
         redirect_authenticated_user=True,),
          name="login"),
-    # path("logout/", LogoutView.as_view(template_name="myauth/logout.html",), name="logout"),
+    # path("logout/", MyLogoutView.as_view(template_name="myauth/logout.html",), name="logout"),
     path("logout/", logout_view, name="logout"),
     path("about_me/", AboutMeViews.as_view(), name="about-me"),
     path("register/", RegisterViews.as_view(), name="register"),

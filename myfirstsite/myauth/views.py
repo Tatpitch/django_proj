@@ -40,15 +40,6 @@ def logout_view(request: HttpRequest):
     logout(request)
     return  redirect(reverse("myauth:login"))
 
-# def logout_1(request):
-#     if request.method == 'POST':
-#         messages.success(
-#             request, "Awesome! You have been logged out successfully!")
-#         return LogoutView.as_view(next_page='myauth:login')(request)
-#     else:
-#         return render(request, 'myauth/logout.html')
-
-
 
 class MyLogoutView(LogoutView):
     """
