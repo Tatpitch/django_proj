@@ -20,7 +20,7 @@ class Product(models.Model):
 
 
     def __str__(self) -> str:
-        return f"Product (id={self.id}, name={self.name})"
+        return f"Product (id={self.id}, name={self.name}, created_by={self.create_by})"
 
 
 class Order(models.Model):

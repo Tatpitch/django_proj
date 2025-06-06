@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, reverse
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden
 from django.urls import reverse_lazy
 from django.views.generic import (
     TemplateView,
@@ -9,7 +9,7 @@ from django.views.generic import (
     UpdateView,
     DeleteView,
     )
-from django.contrib.auth.mixins import PermissionRequiredMixin
+from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
 from timeit import default_timer
 from .models import Product, Order
 from .forms import ProductForm, OrderForm
@@ -64,13 +64,20 @@ class ProductCreateView(PermissionRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class ProductUpdateView(UpdateView):
+class ProductUpdateView(UserPassesTestMixin, UpdateView):
     """
     Класс для изменения выбранного продукта
     """
     model = Product
     fields = "name", "price", "description", "discount"
     template_name_suffix = "_update_form"
+    def test_func(self):
+        obj = self.get_object()
+        user = self.request.user
+        if user.is_superuser:
+            return True
+        return user.has_perm("shopapp.change_product") and obj.create_by == user
+
     def get_success_url(self):
         return reverse(
             "shopapp:product_details",

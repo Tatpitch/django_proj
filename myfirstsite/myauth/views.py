@@ -46,7 +46,7 @@ class MyLogoutView(LogoutView):
         Класс, наследующий от LogoutView, перенаправляющий пользователя
         после разлогинивани на страницу идентификации
         """
-    next_page = reverse_lazy("myauth:login")
+    next_page = reverse_lazy("myauth:login")    # переопределим LOGOUT_REDIRECT_URL
 
 
 def set_cookie_view(request: HttpRequest) -> HttpResponse:
