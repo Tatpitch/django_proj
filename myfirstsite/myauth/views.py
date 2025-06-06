@@ -34,8 +34,6 @@ class RegisterViews(CreateView):
         return response
 
 
-
-
 def logout_view(request: HttpRequest):
     logout(request)
     return  redirect(reverse("myauth:login"))
