@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, reverse
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden
 from django.urls import reverse_lazy
 from django.views.generic import (
     TemplateView,
@@ -9,6 +9,7 @@ from django.views.generic import (
     UpdateView,
     DeleteView,
     )
+from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
 from timeit import default_timer
 from .models import Product, Order
 from .forms import ProductForm, OrderForm
@@ -49,22 +50,34 @@ class ProductDetailView(DetailView):
     context_object_name = "product"
 
 
-class ProductCreateView(CreateView):
+class ProductCreateView(PermissionRequiredMixin, CreateView):
     """
     Класс для создания нового продукта
     """
+    permission_required = "shopapp.add_product"
     model = Product
+    # поля, которые заполнят пользователь
     fields = "name", "price", "description", "discount"
     success_url = reverse_lazy("shopapp:products_list")
+    def form_valid(self, form):
+        form.instance.create_by = self.request.user   # связать создаваемый продукт с текущим пользователем
+        return super().form_valid(form)
 
 
-class ProductUpdateView(UpdateView):
+class ProductUpdateView(UserPassesTestMixin, UpdateView):
     """
     Класс для изменения выбранного продукта
     """
     model = Product
     fields = "name", "price", "description", "discount"
     template_name_suffix = "_update_form"
+    def test_func(self):
+        obj = self.get_object()
+        user = self.request.user
+        if user.is_superuser:
+            return True
+        return user.has_perm("shopapp.change_product") and obj.create_by == user
+
     def get_success_url(self):
         return reverse(
             "shopapp:product_details",

@@ -15,10 +15,12 @@ class Product(models.Model):
     create_at = models.DateTimeField(auto_now_add=True)
     vegan_product = models.BooleanField(default=False)
     archived = models.BooleanField(default=False)
+    create_by = models.ForeignKey(User, on_delete=models.PROTECT)
+
 
 
     def __str__(self) -> str:
-        return f"Product (id={self.id}, name={self.name})"
+        return f"Product (id={self.id}, name={self.name}, created_by={self.create_by})"
 
 
 class Order(models.Model):

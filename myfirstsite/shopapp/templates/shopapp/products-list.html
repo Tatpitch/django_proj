@@ -18,6 +18,8 @@
         {% endfor %}
       </div>
       <div>
-          <a href="{% url 'shopapp:product_create' %}">Create a new produt</a>
+          {% if perms.shopapp.add_product %}
+            <a href="{% url 'shopapp:product_create' %}">Create a new produt</a>
+          {% endif %}
       </div>
     {% endblock %}
