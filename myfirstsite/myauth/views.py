@@ -1,5 +1,5 @@
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.views import LogoutView
+from django.views import View
 from django.shortcuts import render, redirect, reverse
 from django.http import HttpResponse, HttpRequest
 from django.contrib.auth import logout, authenticate, login
@@ -39,12 +39,17 @@ def logout_view(request: HttpRequest):
     return  redirect(reverse("myauth:login"))
 
 
-class MyLogoutView(LogoutView):
+class MyLogoutView(View):
     """
-        Класс, наследующий от LogoutView, перенаправляющий пользователя
-        после разлогинивани на страницу идентификации
+        Класс, наследующий от View, перенаправляющий пользователя
+        после разлогинивания на страницу идентификации
         """
-    next_page = reverse_lazy("myauth:login")    # переопределим LOGOUT_REDIRECT_URL
+    def get(self, request: HttpRequest):
+        return render(request, "myauth/logout.html")
+
+    def post(self, request: HttpRequest):
+        logout(request)
+        return redirect('/accounts/login/')
 
 
 def set_cookie_view(request: HttpRequest) -> HttpResponse:
