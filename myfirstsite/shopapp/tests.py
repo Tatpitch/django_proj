@@ -1,3 +1,63 @@
 from django.test import TestCase
+from django.urls import reverse
+from django.contrib.auth.models import User, Permission
+from .models import Product
 
-# Create your tests here.
+
+
+class ProductCreateViewTestCase(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # создание пользователя с разрешением
+        cls.user = User.objects.create_user(
+            username="testuser",
+            password="testpass"
+        )
+        permission = Permission.objects.get(codename="add_product")
+        cls.user.user_permission.add(permission)
+
+    @classmethod
+    def tearDownClass(cls):
+        User.objects.filter(usernme="testuser").delete()
+        super().tearDownClass()
+
+    def setUp(self):
+        # Авторизация пользователя
+        self.client.login(username="testuser",
+            password="testpass")
+        #
+
+    def test__create_product(self):
+        url = reverse("shopapp:product_create")
+        print(url)
+        response = self.client.post(url,
+                                    {"name": "table",
+                                    "price": "123.45",
+                                    "description": "A good table",
+                                    "discount": "10",
+                                   },
+                                    HTTP_USER_AGENT='Mosilla/5.0'
+                                    )
+        self.assertRedirects(response, reverse("shopapp:products_list"))
+
+
+class ProductDetailViewTestCase(TestCase):
+    @classmethod
+    def setUpClass(cls) ->None:
+        cls.product = Product.objects.create(name="Best Product")
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.product.delete()
+
+    def test_get_product(self):
+        url = reverse("shopapp:product_details")
+        response = self.client.get(url, HTTP_USER_AGENT='Mosilla/5.0', kwargs={"pk": self.product.pk})
+        self.assertEqual(response.status_code, 200)
+
+    def test_get_product_and_check_content(self):
+        url = reverse("shopapp:product_details")
+        response = self.client.get(url, HTTP_USER_AGENT='Mosilla/5.0', kwargs={"pk": self.product.pk})
+        self.assertContains(response, self.product.name)
+
