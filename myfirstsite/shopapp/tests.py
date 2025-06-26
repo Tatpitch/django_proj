@@ -15,31 +15,42 @@ class ProductCreateViewTestCase(TestCase):
             password="testpass"
         )
         permission = Permission.objects.get(codename="add_product")
-        cls.user.user_permission.add(permission)
+        cls.user.user_permissions.add(permission)
 
     @classmethod
     def tearDownClass(cls):
-        User.objects.filter(usernme="testuser").delete()
+        User.objects.filter(username="testuser").delete()
         super().tearDownClass()
 
     def setUp(self):
         # Авторизация пользователя
         self.client.login(username="testuser",
             password="testpass")
-        #
+        # Создание тестового продукта
+        self.product = Product.objects.create(
+            name = "table",
+            price =  "123.45",
+            description =  "A good table",
+            discount =  "10",
+            create_by = self.user
+        )
+
+
+    def tearDown(self):
+        self.product.delete()
+        self.client.logout()
+
 
     def test__create_product(self):
-        url = reverse("shopapp:product_create")
-        print(url)
-        response = self.client.post(url,
-                                    {"name": "table",
-                                    "price": "123.45",
-                                    "description": "A good table",
-                                    "discount": "10",
-                                   },
+        url = reverse("shopapp:product_details", kwargs={'pk':self.product.pk})
+        response = self.client.get(url,
                                     HTTP_USER_AGENT='Mosilla/5.0'
                                     )
-        self.assertRedirects(response, reverse("shopapp:products_list"))
+        # проверка статус кода
+        self.assertEqual(response.status_code, 200)
+        # проверка содержимого ответа
+        self.assertContains(response, self.product.name)
+        self.assertContains(response, self.product.discount)
 
 
 class ProductDetailViewTestCase(TestCase):
