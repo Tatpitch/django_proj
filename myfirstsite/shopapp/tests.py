@@ -111,6 +111,7 @@ class OrderDetailViewTestCase(TestCase):
     def tearDownClass(cls):
         # удаление пользовател
         User.objects.filter(username="testuser").delete()
+        cls.user.delete()
         super().tearDownClass()
 
     def setUp(self):
@@ -140,3 +141,25 @@ class OrderDetailViewTestCase(TestCase):
         # проверка контекста
         context_order = response.context['order']
         self.assertEqual(context_order.pk, self.order.pk)
+
+
+class OrdersExportTestCase(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # создание пользователя с разрешением
+        cls.user = User.objects.create_user(
+            username="testuser",
+            password="testpass",
+            is_staff=True
+
+    @ classmethod
+    def tearDownClass(cls):
+        # удаление пользовател
+        # User.objects.filter(username="testuser").delete()
+        cls.user.delete()
+        super().tearDownClass()
+
+    def setUp(self):
+        # Авторизация тестового пользователя
+        self.client.force_login(self.user)
