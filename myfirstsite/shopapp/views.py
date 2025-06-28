@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, reverse
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden, JsonResponse
 from django.urls import reverse_lazy
 from django.views.generic import (
     TemplateView,
@@ -10,6 +10,7 @@ from django.views.generic import (
     DeleteView,
     )
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.decorators import user_passes_test
 from timeit import default_timer
 from .models import Product, Order
 from .forms import ProductForm, OrderForm
@@ -154,3 +155,21 @@ class OrderDeleteView(DeleteView):
     """
     model = Order
     success_url = reverse_lazy("shopapp:orders_list")
+
+
+@user_passes_test(lambda us: us.is_staff)
+def export_info_orders_to_json(request: HttpRequest) -> JsonResponse:
+    orders = Order.objects.prefetch_related('products').all()
+    orders_data = []
+    for order in orders:
+        orders_data.append(
+            {
+              "pk": order.pk,
+                "delivery_address": order.delivery_address,
+                "promocode": order.promocode or "",
+                "user": order.user.pk,
+                "products": list(order.products.values_list("pk", flat=True))
+            }
+        )
+    return JsonResponse({"orders": orders_data}, status=200)
+
