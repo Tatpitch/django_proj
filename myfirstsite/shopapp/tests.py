@@ -67,9 +67,8 @@ class ProductDetailViewTestCase(TestCase):
         super().tearDownClass()
 
     def setUp(self):
-        # Авторизация пользователя
-        self.client.login(username="testuser",
-                          password="testpass")
+        # Авторизация тестового пользователя
+        self.client.force_login(self.user)
         # Создание тестового продукта
         self.product = Product.objects.create(
             name="table",
