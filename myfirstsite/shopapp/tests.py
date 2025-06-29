@@ -130,6 +130,7 @@ class OrderDetailViewTestCase(TestCase):
         :return:
         """
         self.client.force_login(self.user)
+        self.order = Order.objects.create(
             delivery_address="Test address 555",
             promocode="Testcode22",
             user=self.user
@@ -163,6 +164,10 @@ class OrdersExportTestCase(TestCase):
     """
     Класс для тестирования выгрузки информации по заказам
     """
+    fixtures = ['shopapp/fixtures/users_fixture.json',
+                'shopapp/fixtures/orders_fixture.json',
+                'shopapp/fixtures/products_fixture.json',]
+
     @classmethod
     def setUpClass(cls) -> None:
         """
@@ -189,3 +194,20 @@ class OrdersExportTestCase(TestCase):
             :return:
         """
         self.client.force_login(self.user)
+
+
+    def test_export_orders(self):
+        url = reverse("shopapp:orders_get")
+        response = self.client.get(url, HTTP_USER_AGENT='Mosilla/5.0')
+        data = response.json()
+        # проверка статуса ответа
+        self.assertEqual(response.status_code, 200)
+        # проверка структуры ответа
+        self.assertIn("orders", data)
+        # проверка содержимого ответа
+        orders = Order.objects.all()
+        orders_ = data["orders"]
+        for o, o_ in zip(orders, orders_):
+            self.assertEqual(o.pk, o_.pk)
+
+
