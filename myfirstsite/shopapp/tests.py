@@ -4,12 +4,13 @@ from django.contrib.auth.models import User, Permission
 from .models import Product, Order
 
 
-
 class ProductCreateViewTestCase(TestCase):
+    """
+    Класс теста на создание нового продукта
+    """
     @classmethod
     def setUpClass(cls):
-        super().setUpClass()
-        # создание пользователя с разрешением
+        # создание тестового пользователя с разрешением
         cls.user = User.objects.create_user(
             username="testuser",
             password="testpass"
@@ -19,17 +20,15 @@ class ProductCreateViewTestCase(TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        User.objects.filter(username="testuser").delete()
-        super().tearDownClass()
+        # удаление тестового пользователя
+         cls.user.delete()
 
     def setUp(self):
-        # Авторизация пользователя
-        self.client.login(username="testuser",
-            password="testpass")
+        # Авторизация тестового пользователя
+        self.client.force_login(self.user)
 
 
     def tearDown(self):
-        # self.product.delete()
         self.client.logout()
 
 
@@ -50,9 +49,11 @@ class ProductCreateViewTestCase(TestCase):
 
 
 class ProductDetailViewTestCase(TestCase):
+    """
+        Класс теста на вывод деталей тестового продукта
+    """
     @classmethod
     def setUpClass(cls):
-        super().setUpClass()
         # создание пользователя с разрешением
         cls.user = User.objects.create_user(
             username="testuser",
@@ -63,8 +64,8 @@ class ProductDetailViewTestCase(TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        User.objects.filter(username="testuser").delete()
-        super().tearDownClass()
+        # удаление тестового пользователя
+        cls.user.delete()
 
     def setUp(self):
         # Авторизация тестового пользователя
@@ -79,13 +80,16 @@ class ProductDetailViewTestCase(TestCase):
         )
 
     def tearDown(self):
+        # удаление тестового продукта и logout
         self.product.delete()
         self.client.logout()
+
 
     def test_get_product(self):
         url = reverse("shopapp:product_details", kwargs={'pk':self.product.pk})
         response = self.client.get(url, HTTP_USER_AGENT='Mosilla/5.0')
         self.assertEqual(response.status_code, 200)
+
 
     def test_get_product_and_check_content(self):
         url = reverse("shopapp:product_details", kwargs={'pk':self.product.pk})
@@ -96,10 +100,14 @@ class ProductDetailViewTestCase(TestCase):
 
 
 class OrderDetailViewTestCase(TestCase):
+    """
+         Класс теста на вывод деталей тестового заказа
+    """
     @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        # создание пользователя с разрешением
+    def setUpClass(cls) -> None:
+        """
+        создание тестового пользователя с разрешением
+        """
         cls.user = User.objects.create_user(
             username="testuser",
             password="testpass"
@@ -108,23 +116,31 @@ class OrderDetailViewTestCase(TestCase):
         cls.user.user_permissions.add(permission)
 
     @classmethod
-    def tearDownClass(cls):
-        # удаление пользовател
-        User.objects.filter(username="testuser").delete()
+    def tearDownClass(cls) -> None:
+        """
+        удаление тестового пользовател
+        :return:
+        """
         cls.user.delete()
-        super().tearDownClass()
 
-    def setUp(self):
-        # Авторизация тестового пользователя
+
+    def setUp(self) -> None:
+        """
+        Авторизация тестового пользователя и оздание тестового заказа
+        :return:
+        """
         self.client.force_login(self.user)
-        # Создание тестового заказа
-        self.order = Order.objects.create(
             delivery_address="Test address 555",
             promocode="Testcode22",
             user=self.user
             )
 
-    def tearDown(self):
+
+    def tearDown(self) -> None:
+        """
+        # удаление тестового заказа и logout
+        :return:
+        """
         self.order.delete()
         self.client.logout()
 
@@ -144,22 +160,32 @@ class OrderDetailViewTestCase(TestCase):
 
 
 class OrdersExportTestCase(TestCase):
+    """
+    Класс для тестирования выгрузки информации по заказам
+    """
     @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        # создание пользователя с разрешением
+    def setUpClass(cls) -> None:
+        """
+            создание тестового пользователя с уровнем доступа
+        """
         cls.user = User.objects.create_user(
             username="testuser",
             password="testpass",
-            is_staff=True
+            is_staff=True)
+
 
     @ classmethod
-    def tearDownClass(cls):
-        # удаление пользовател
-        # User.objects.filter(username="testuser").delete()
+    def tearDownClass(cls) -> None:
+        """
+            удаление тестового пользовател
+            :return:
+        """
         cls.user.delete()
-        super().tearDownClass()
 
-    def setUp(self):
-        # Авторизация тестового пользователя
+
+    def setUp(self) -> None:
+        """
+            Авторизация тестового пользователя
+            :return:
+        """
         self.client.force_login(self.user)
