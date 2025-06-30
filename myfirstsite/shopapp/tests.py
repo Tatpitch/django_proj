@@ -10,6 +10,7 @@ class ProductCreateViewTestCase(TestCase):
     """
     @classmethod
     def setUpClass(cls):
+        super().setUpClass()
         # создание тестового пользователя с разрешением
         cls.user = User.objects.create_user(
             username="testuser",
@@ -22,6 +23,7 @@ class ProductCreateViewTestCase(TestCase):
     def tearDownClass(cls):
         # удаление тестового пользователя
          cls.user.delete()
+         super().tearDownClass()
 
     def setUp(self):
         # Авторизация тестового пользователя
@@ -42,7 +44,7 @@ class ProductCreateViewTestCase(TestCase):
                                         "discount": "10",
                                         "create_by": self.user,
                                     },
-                                    HTTP_USER_AGENT='Mosilla/5.0'
+                                    # HTTP_USER_AGENT='Mosilla/5.0'
                                     )
         # проверка перенаправления
         self.assertRedirects(response,reverse("shopapp:products_list"))
@@ -54,6 +56,7 @@ class ProductDetailViewTestCase(TestCase):
     """
     @classmethod
     def setUpClass(cls):
+        super().setUpClass()
         # создание пользователя с разрешением
         cls.user = User.objects.create_user(
             username="testuser",
@@ -66,6 +69,7 @@ class ProductDetailViewTestCase(TestCase):
     def tearDownClass(cls):
         # удаление тестового пользователя
         cls.user.delete()
+        super().tearDownClass()
 
     def setUp(self):
         # Авторизация тестового пользователя
@@ -108,6 +112,7 @@ class OrderDetailViewTestCase(TestCase):
         """
         создание тестового пользователя с разрешением
         """
+        super().setUpClass()
         cls.user = User.objects.create_user(
             username="testuser",
             password="testpass"
@@ -122,6 +127,7 @@ class OrderDetailViewTestCase(TestCase):
         :return:
         """
         cls.user.delete()
+        super().tearDownClass()
 
 
     def setUp(self) -> None:
@@ -170,6 +176,7 @@ class OrdersExportTestCase(TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
+        super().setUpClass()
         """
             создание тестового пользователя с уровнем доступа
         """
@@ -186,6 +193,7 @@ class OrdersExportTestCase(TestCase):
             :return:
         """
         cls.user.delete()
+        super().tearDownClass()
 
 
     def setUp(self) -> None:
