@@ -10,6 +10,7 @@ from .views import (shop_index,
                     OrderDetailView,
                     OrderUpdateView,
                     OrderDeleteView,
+                    export_info_orders_to_json,
                     )
 
 app_name = 'shopapp'
@@ -25,4 +26,5 @@ urlpatterns = [
     path("orders/<int:pk>/", OrderDetailView.as_view(), name="order_details"),
     path("orders/update/<int:pk>/", OrderUpdateView.as_view(), name="order_update"),
     path("orders/<int:pk>/delete/", OrderDeleteView.as_view(), name="order_delete"),
+    path("orders/get", export_info_orders_to_json, name="orders_get"),
     ]

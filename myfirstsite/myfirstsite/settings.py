@@ -53,9 +53,9 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'requestdataapp.middleware.set_useragent_on_request_middleware',
-    'requestdataapp.middleware.CountRequestsMiddleware',
-    'requestdataapp.middleware.TrottlingMiddleware',
+    # 'requestdataapp.middleware.set_useragent_on_request_middleware',
+    # 'requestdataapp.middleware.CountRequestsMiddleware',
+    # 'requestdataapp.middleware.TrottlingMiddleware',
 ]
 
 ROOT_URLCONF = 'myfirstsite.urls'
