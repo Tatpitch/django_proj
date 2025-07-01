@@ -43,8 +43,7 @@ class ProductCreateViewTestCase(TestCase):
                                         "description": "A good table",
                                         "discount": "10",
                                         "create_by": self.user,
-                                    },
-                                    # HTTP_USER_AGENT='Mosilla/5.0'
+                                    }
                                     )
         # проверка перенаправления
         self.assertRedirects(response,reverse("shopapp:products_list"))
@@ -91,13 +90,13 @@ class ProductDetailViewTestCase(TestCase):
 
     def test_get_product(self):
         url = reverse("shopapp:product_details", kwargs={'pk':self.product.pk})
-        response = self.client.get(url, HTTP_USER_AGENT='Mosilla/5.0')
+        response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
 
 
     def test_get_product_and_check_content(self):
         url = reverse("shopapp:product_details", kwargs={'pk':self.product.pk})
-        response = self.client.get(url, HTTP_USER_AGENT='Mosilla/5.0')
+        response = self.client.get(url)
         # проверка содержимого ответа
         self.assertContains(response, self.product.name)
         self.assertContains(response, self.product.discount)
@@ -154,7 +153,7 @@ class OrderDetailViewTestCase(TestCase):
 
     def test_order_details(self):
         url = reverse("shopapp:order_details", kwargs={'pk':self.order.pk})
-        response = self.client.get(url, HTTP_USER_AGENT='Mosilla/5.0')
+        response = self.client.get(url)
         # проверка статуса ответа
         self.assertEqual(response.status_code, 200)
 
@@ -206,16 +205,18 @@ class OrdersExportTestCase(TestCase):
 
     def test_export_orders(self):
         url = reverse("shopapp:orders_get")
-        response = self.client.get(url, HTTP_USER_AGENT='Mosilla/5.0')
+        response = self.client.get(url)
         data = response.json()
         # проверка статуса ответа
         self.assertEqual(response.status_code, 200)
         # проверка структуры ответа
         self.assertIn("orders", data)
+        self.assertIsInstance(data["orders"], list)
+
         # проверка содержимого ответа
         orders = Order.objects.all()
         orders_ = data["orders"]
         for o, o_ in zip(orders, orders_):
-            self.assertEqual(o.pk, o_.pk)
-
-
+            self.assertEqual(o.pk, o_['pk'])
+            self.assertEqual(o.delivery_address, o_['delivery_address'])
+            self.assertEqual(o.promocode, o_['promocode'])
