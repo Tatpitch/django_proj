@@ -13,6 +13,11 @@
         <p>Last name: {{ user.last_name }}</p>
         <p>Email: {{ user.email }}</p>
         <p>Bio: {{ user.profiles.bio }}</p>
+        {% if user.profiles.avatar %}
+            <img src="{{ user.profiles.avatar.url " alt="Аватар">
+        {% else %}
+            <h3>No avatar yet</h3>
+        {% endif %}
         {% if perms.shopapp.add_product %}
             <p>Can add new product</p>
         {% else %}

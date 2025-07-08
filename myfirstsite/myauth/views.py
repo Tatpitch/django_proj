@@ -3,9 +3,11 @@ from django.views import View
 from django.shortcuts import render, redirect, reverse
 from django.http import HttpResponse, HttpRequest
 from django.contrib.auth import logout, authenticate, login
+from django.contrib.auth.decorators import login_required
 from django.urls import reverse_lazy
 from django.views.generic import TemplateView, CreateView
 from .models import Profile
+from .forms import AvatarForm
 
 
 class AboutMeViews(TemplateView):
@@ -13,6 +15,11 @@ class AboutMeViews(TemplateView):
     Класс для просмотра информации о пользователе
     """
     template_name = "myauth/about-me.html"
+
+# @login_required
+# def update_avatar(request: HttpRequest):
+#     if request.method == "POST":
+#         form = AvatarForm(request.POST, )
 
 
 class RegisterViews(CreateView):
