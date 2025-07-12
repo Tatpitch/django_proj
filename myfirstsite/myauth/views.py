@@ -5,7 +5,7 @@ from django.http import HttpResponse, HttpRequest
 from django.contrib.auth import logout, authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse_lazy
-from django.views.generic import TemplateView, CreateView, ListView
+from django.views.generic import TemplateView, CreateView, ListView, DetailView
 from django.contrib.auth.models import User
 from .models import Profile
 from .forms import AvatarForm
@@ -42,6 +42,15 @@ class UsersListView(ListView):
     template_name = "myauth/users-list.html"
     queryset = User.objects.all()
     context_object_name = "users"
+
+
+class UserProfileView(DetailView):
+    """
+    Класс для отображения страницы профиля выбранного пользователе
+    """
+    template_name = "myauth/user-profile.html"
+    model = User
+    context_object_name = "user"
 
 
 class RegisterViews(CreateView):
