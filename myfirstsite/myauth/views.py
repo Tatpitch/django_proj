@@ -5,7 +5,8 @@ from django.http import HttpResponse, HttpRequest
 from django.contrib.auth import logout, authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse_lazy
-from django.views.generic import TemplateView, CreateView
+from django.views.generic import TemplateView, CreateView, ListView
+from django.contrib.auth.models import User
 from .models import Profile
 from .forms import AvatarForm
 
@@ -32,6 +33,15 @@ def about_me_view(request: HttpRequest):
         "profile": profile,
         "form": form,
     })
+
+class UsersListView(ListView):
+    """
+    Класс для вывода списка всех пользователей из БД
+    """
+
+    template_name = "myauth/users-list.html"
+    queryset = User.objects.all()
+    context_object_name = "users"
 
 
 class RegisterViews(CreateView):

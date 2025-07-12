@@ -9,6 +9,7 @@ from .views import (
             get_session_view,
             logout_view,
             about_me_view,
+            UsersListView,
             MyLogoutView,
             AboutMeViews,
             RegisterViews
@@ -25,6 +26,7 @@ urlpatterns = [
     # path("logout/", logout_view, name="logout"),
     # path("about_me/", AboutMeViews.as_view(), name="about-me"),
     path("about_me/", about_me_view, name="about-me"),
+    path("users/", UsersListView.as_view(), name="users_list"),
     path("register/", RegisterViews.as_view(), name="register"),
     path("cookie/get", get_cookie_view, name="cookie-get"),
     path("cookie/set", set_cookie_view, name="qookie-set"),
