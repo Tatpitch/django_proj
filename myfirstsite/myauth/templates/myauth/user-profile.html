@@ -1,0 +1,28 @@
+{% extends "myauth/base.html" %}
+
+{% block title %}
+    User # {{ user.pk }} profile
+{% endblock %}
+
+{% block body %}
+    <h1>User {{ user.username }} profile</h1>
+    <div>
+        {% if user.profile.avatar %}
+           <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" style="max-width:200px;">
+        {% else %}
+            <h3>No avatar yet</h3>
+        {% endif %}
+    </div>
+    <p>Username: {{ user.username }}</p>
+    <p>First name: {{ user.first_name }}</p>
+    <p>Last name: {{ user.last_name }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Bio: {{ user.profile.bio }}</p>
+
+    {% if perms.shopapp.add_product %}
+        <p>Can add new product</p>
+    {% else %}
+        <p>Can't add new product</p>
+    {% endif %}
+
+{% endblock %}
