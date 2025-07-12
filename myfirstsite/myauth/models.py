@@ -2,8 +2,12 @@ from django.db import models
 import os
 from django.contrib.auth.models import User
 
-def user_avatar_path(instance, filename: str) -> str:
-    return f'avatars/user_{instance.user.id}/{filename}'
+
+def user_avatar_path(instance: "Profile", filename: str) -> str:
+    return 'avatars/user_{pk}/{filename}'.format(
+        pk=instance.user.pk,
+        filename=filename,
+    )
 
 
 class Profile(models.Model):

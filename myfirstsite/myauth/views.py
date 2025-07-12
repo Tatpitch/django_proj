@@ -16,10 +16,22 @@ class AboutMeViews(TemplateView):
     """
     template_name = "myauth/about-me.html"
 
-# @login_required
-# def update_avatar(request: HttpRequest):
-#     if request.method == "POST":
-#         form = AvatarForm(request.POST, )
+
+@login_required
+def about_me_view(request: HttpRequest):
+    profile = request.user.profile
+    if request.method == "POST":
+        form = AvatarForm(request.POST, request.FILES, instance=profile)
+        print("avatar : ", profile.avatar)
+        if form.is_valid():
+            form.save()
+            return redirect("/accounts/about_me/")
+    else:
+        form = AvatarForm(instance=profile)
+    return render(request, "myauth/about-me.html", {
+        "profile": profile,
+        "form": form,
+    })
 
 
 class RegisterViews(CreateView):
