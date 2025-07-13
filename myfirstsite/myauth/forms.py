@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.models import User
 from .models import Profile
 
 
@@ -9,3 +10,13 @@ class AvatarForm(forms.ModelForm):
     class Meta:
         model = Profile
         fields = ["avatar"]
+
+
+class UserUpdateForm(forms.ModelForm):
+    class Meta:
+        fields = ["username", "email", "first_name", "last_name"]
+
+class UserProfileUpdateForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ["avatar", "bio", "agreement_accepted"]
