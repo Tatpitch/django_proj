@@ -18,13 +18,11 @@
         {% else %}
             <h3>No avatar yet</h3>
         {% endif %}
-        <dev>
-            <form method="post" enctype="multipart/form-data">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit"><h3>Change avatar</h3></button>
-            </form>
-        </dev>
+        <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              {{ form.as_p }}
+              <button type="submit">Change avatar</button>
+        </form>
         {% if perms.shopapp.add_product %}
             <p>Can add new product</p>
         {% else %}

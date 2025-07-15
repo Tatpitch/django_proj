@@ -1,3 +1,5 @@
+from pyexpat.errors import messages
+
 from django.contrib.auth.forms import UserCreationForm
 from django.views import View
 from django.shortcuts import render, redirect, reverse
@@ -5,10 +7,15 @@ from django.http import HttpResponse, HttpRequest
 from django.contrib.auth import logout, authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse_lazy
-from django.views.generic import TemplateView, CreateView, ListView, DetailView
+from django.views.generic import TemplateView, CreateView, ListView, DetailView, UpdateView
+from django.contrib.auth.mixins import UserPassesTestMixin, LoginRequiredMixin
 from django.contrib.auth.models import User
+from django.db import transaction
+from django.contrib import messages
+
+# from Forms.mysite.requestdataapp.views import user_form
 from .models import Profile
-from .forms import AvatarForm
+from .forms import AvatarForm, UserUpdateForm, UserProfileUpdateForm
 
 
 class AboutMeViews(TemplateView):
@@ -23,7 +30,6 @@ def about_me_view(request: HttpRequest):
     profile = request.user.profile
     if request.method == "POST":
         form = AvatarForm(request.POST, request.FILES, instance=profile)
-        print("avatar : ", profile.avatar)
         if form.is_valid():
             form.save()
             return redirect("/accounts/about_me/")
@@ -51,6 +57,32 @@ class UserProfileView(DetailView):
     template_name = "myauth/user-profile.html"
     model = User
     context_object_name = "user"
+
+
+@login_required
+@transaction.atomic()
+def profile_update(request: HttpRequest, pk: int):
+    user = User.objects.filter(pk=pk)
+    profile = user.profile
+    if request.method == "POST":
+        user_form = UserUpdateForm(request.POST, instance=user)
+        user_profile_form = UserProfileUpdateForm(request.POST, request.FILES, instance=profile)
+        if user_form.is_valid() and user_profile_form.is_valid():
+            user_form.save()
+            user_profile_form.save()
+            messages.success(request, "Profile update!")
+            return redirect("/accounts/users/")
+        else:
+            messages.error(request, "Correct data in form")
+    else:
+        user_form = UserUpdateForm(instance=user)
+        user_profile_form = UserProfileUpdateForm(instance=profile)
+    return render(request, "myauth/profile-update.html", {
+        "user_form": user_form,
+        "profile_form": user_profile_form,
+        })
+
+
 
 
 class RegisterViews(CreateView):

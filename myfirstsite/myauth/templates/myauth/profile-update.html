@@ -1,0 +1,17 @@
+{% extends "myauth/base.html" %}
+
+{% block title %}
+       Pofile update user #{{ user.pk }}
+{% endblock %}
+
+{% block body %}
+    <h1>User info</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3>User info</h3>
+        {{ user_form.as_p }}
+        <h3>User profile info</h3>
+        {{ profile_form.as_p }}
+        <button type="submit">SAVE</button>
+    </form>
+ {% endblock %}
