@@ -7,6 +7,7 @@
 
 {% block body %}
     <h1>User {{ user.username }} profile</h1>
+    <h2>Current user {{ request.user }}</h2>
     <div>
         {% if user.profile.avatar %}
            <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" style="max-width:200px;">
