@@ -2,7 +2,7 @@ from pyexpat.errors import messages
 
 from django.contrib.auth.forms import UserCreationForm
 from django.views import View
-from django.shortcuts import render, redirect, reverse
+from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.http import HttpResponse, HttpRequest
 from django.contrib.auth import logout, authenticate, login
 from django.contrib.auth.decorators import login_required
@@ -60,9 +60,11 @@ class UserProfileView(DetailView):
 
 
 @login_required
-@transaction.atomic()
+# @transaction.atomic()
 def profile_update(request: HttpRequest, pk: int):
-    user = User.objects.filter(pk=pk)
+    user = get_object_or_404(User, pk=pk)
+    if request.user!= user:
+        return redirect('myauth:profile_update', pk=pk)
     profile = user.profile
     if request.method == "POST":
         user_form = UserUpdateForm(request.POST, instance=user)
@@ -70,10 +72,11 @@ def profile_update(request: HttpRequest, pk: int):
         if user_form.is_valid() and user_profile_form.is_valid():
             user_form.save()
             user_profile_form.save()
-            messages.success(request, "Profile update!")
-            return redirect("/accounts/users/")
-        else:
-            messages.error(request, "Correct data in form")
+            # messages.success(request, "Profile update!")
+            return redirect(
+                'myauth:user_profile', pk=pk)
+        # else:
+        #     messages.error(request, "Correct data in form")
     else:
         user_form = UserUpdateForm(instance=user)
         user_profile_form = UserProfileUpdateForm(instance=profile)
@@ -81,7 +84,11 @@ def profile_update(request: HttpRequest, pk: int):
         "user_form": user_form,
         "profile_form": user_profile_form,
         })
-
+    # def get_success_url(self):
+    #     return reverse(
+    #         "myauth:user_profile",
+    #         kwargs={"pk": self.object.pk}
+    #     )
 
 
 

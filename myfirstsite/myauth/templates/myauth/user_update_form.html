@@ -1,0 +1,18 @@
+{% extends "myauth/base.html" %}
+ {% block title %}
+        Update user
+{% endblock %}
+
+{% block body %}
+    <h1> Update user</h1>
+<div>
+    <form method="post">
+     {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update user</button>
+    </form>
+</div>
+<div>
+    <a href="{% url 'myauth:user_profile' pk=user.pk %}">Back to user #{{ object.pk}} without update</a>
+</div>
+ {% endblock %}
