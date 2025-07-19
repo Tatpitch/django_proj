@@ -12,7 +12,6 @@ from .views import (
             profile_update,
             UsersListView,
             UserProfileView,
-            # UserUpdateView,
             MyLogoutView,
             AboutMeViews,
             RegisterViews

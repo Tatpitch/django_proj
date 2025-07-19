@@ -1,5 +1,3 @@
-from pyexpat.errors import messages
-
 from django.contrib.auth.forms import UserCreationForm
 from django.views import View
 from django.shortcuts import render, redirect, reverse, get_object_or_404
@@ -10,10 +8,7 @@ from django.urls import reverse_lazy
 from django.views.generic import TemplateView, CreateView, ListView, DetailView, UpdateView
 from django.contrib.auth.mixins import UserPassesTestMixin, LoginRequiredMixin
 from django.contrib.auth.models import User
-from django.db import transaction
-from django.contrib import messages
 
-# from Forms.mysite.requestdataapp.views import user_form
 from .models import Profile
 from .forms import AvatarForm, UserUpdateForm, UserProfileUpdateForm
 
@@ -27,6 +22,11 @@ class AboutMeViews(TemplateView):
 
 @login_required
 def about_me_view(request: HttpRequest):
+    """
+    Функция для вывода страницы текущего пользователя с возможность смеены аватара
+    :param request: HttpRequest
+    :return:
+    """
     profile = request.user.profile
     if request.method == "POST":
         form = AvatarForm(request.POST, request.FILES, instance=profile)
@@ -40,6 +40,7 @@ def about_me_view(request: HttpRequest):
         "form": form,
     })
 
+
 class UsersListView(ListView):
     """
     Класс для вывода списка всех пользователей из БД
@@ -52,7 +53,7 @@ class UsersListView(ListView):
 
 class UserProfileView(DetailView):
     """
-    Класс для отображения страницы профиля выбранного пользователе
+    Класс для отображения страницы профиля выбранного в списке пользователя
     """
     template_name = "myauth/user-profile.html"
     model = User
@@ -60,11 +61,18 @@ class UserProfileView(DetailView):
 
 
 @login_required
-# @transaction.atomic()
 def profile_update(request: HttpRequest, pk: int):
+    """
+    Функция отображения страницы редактирования профиля выбранного в списке пользователя
+    :param request: HttpRequest
+    :param pk: id выбранного в списке пользователя
+    :return:
+    """
     user = get_object_or_404(User, pk=pk)
-    if request.user!= user:
-        return redirect('myauth:profile_update', pk=pk)
+    # Проверка прав пользователя
+    if not (request.user.is_staff or request.user == user):
+        return redirect(
+            'myauth:user_profile', pk=pk)
     profile = user.profile
     if request.method == "POST":
         user_form = UserUpdateForm(request.POST, instance=user)
@@ -72,11 +80,8 @@ def profile_update(request: HttpRequest, pk: int):
         if user_form.is_valid() and user_profile_form.is_valid():
             user_form.save()
             user_profile_form.save()
-            # messages.success(request, "Profile update!")
             return redirect(
                 'myauth:user_profile', pk=pk)
-        # else:
-        #     messages.error(request, "Correct data in form")
     else:
         user_form = UserUpdateForm(instance=user)
         user_profile_form = UserProfileUpdateForm(instance=profile)
@@ -84,12 +89,6 @@ def profile_update(request: HttpRequest, pk: int):
         "user_form": user_form,
         "profile_form": user_profile_form,
         })
-    # def get_success_url(self):
-    #     return reverse(
-    #         "myauth:user_profile",
-    #         kwargs={"pk": self.object.pk}
-    #     )
-
 
 
 class RegisterViews(CreateView):

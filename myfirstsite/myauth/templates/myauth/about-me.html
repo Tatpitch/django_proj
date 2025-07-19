@@ -31,4 +31,7 @@
     {% else %}
         <h2>User anonymous</h2>
     {% endif %}
+    <div>
+        <a href="{% url 'myauth:users_list' %}">Go to users list</a>
+    </div>
 {% endblock %}
