@@ -13,32 +13,16 @@ from .models import Profile
 from .forms import AvatarForm, UserUpdateForm, UserProfileUpdateForm
 
 
-class AboutMeViews(TemplateView):
+class AboutMeViews(UpdateView):
     """
-    Класс для просмотра информации о пользователе
+    Класс для просмотра информации о пользователе и смены аватара
     """
+    model = Profile
+    fields = ("avatar", )
+    success_url = reverse_lazy("myauth:about-me")
     template_name = "myauth/about-me.html"
-
-
-@login_required
-def about_me_view(request: HttpRequest):
-    """
-    Функция для вывода страницы текущего пользователя с возможность смеены аватара
-    :param request: HttpRequest
-    :return:
-    """
-    profile = request.user.profile
-    if request.method == "POST":
-        form = AvatarForm(request.POST, request.FILES, instance=profile)
-        if form.is_valid():
-            form.save()
-            return redirect("/accounts/about_me/")
-    else:
-        form = AvatarForm(instance=profile)
-    return render(request, "myauth/about-me.html", {
-        "profile": profile,
-        "form": form,
-    })
+    def get_object(self, queryset=None):
+        return self.request.user.profile
 
 
 class UsersListView(ListView):
