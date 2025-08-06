@@ -44,35 +44,47 @@ class UserProfileView(DetailView):
     context_object_name = "user"
 
 
-@login_required
-def profile_update(request: HttpRequest, pk: int):
+class ProfileUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     """
-    Функция отображения страницы редактирования профиля выбранного в списке пользователя
-    :param request: HttpRequest
-    :param pk: id выбранного в списке пользователя
-    :return:
+    Класс для отображения страницы редактирования профиля выбранного в списке пользователя
     """
-    user = get_object_or_404(User, pk=pk)
-    # Проверка прав пользователя
-    if not (request.user.is_staff or request.user == user):
-        return redirect(
-            'myauth:user_profile', pk=pk)
-    profile = user.profile
-    if request.method == "POST":
-        user_form = UserUpdateForm(request.POST, instance=user)
-        user_profile_form = UserProfileUpdateForm(request.POST, request.FILES, instance=profile)
+    model = Profile
+    template_name = "myauth/profile-update.html"
+    form_class = UserProfileUpdateForm
+    def get_object(self, queryset=None):
+        # получить профиль  пользователя - владельца профиля (по pk)
+        return get_object_or_404(Profile, user_id=self.kwargs['pk'])
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.get_object().user
+
+        if self.request.POST:
+            context['user_form'] = UserUpdateForm(self.request.POST, instance=user)
+            context['profile_form'] = UserProfileUpdateForm(self.request.POST, instance=self.get_object())
+        else:
+            context['user_form'] = UserUpdateForm(instance=user)
+            context['profile_form'] = UserProfileUpdateForm(instance=self.get_object())
+        return context
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        user_form = UserUpdateForm(request.POST, instance=self.object.user)
+        user_profile_form = UserProfileUpdateForm(request.POST, request.FILES, instance=self.object)
         if user_form.is_valid() and user_profile_form.is_valid():
             user_form.save()
             user_profile_form.save()
-            return redirect(
-                'myauth:user_profile', pk=pk)
-    else:
-        user_form = UserUpdateForm(instance=user)
-        user_profile_form = UserProfileUpdateForm(instance=profile)
-    return render(request, "myauth/profile-update.html", {
-        "user_form": user_form,
-        "profile_form": user_profile_form,
-        })
+            return self.form_valid(user_profile_form)
+        else:
+            return self.form_invalid(user_profile_form)
+
+    def get_success_url(self):
+        return reverse_lazy('myauth:user_profile', kwargs={'pk': self.object.user.pk})
+
+    def test_func(self):
+        profile_user = self.get_object().user
+       # Доступ только для владельца профиля или staff пользователей
+        return self.request.user.is_staff or (self.request.user == profile_user)
 
 
 class RegisterViews(CreateView):
