@@ -30,6 +30,9 @@ class Order(models.Model):
     '''
         Класс, описывающий свойства заказа
         '''
+    class Mets:
+        verbose_name = _('Order')
+        verbose_name_plural = _('Orders')
     delivery_address = models.TextField(null=True, blank=True)
     promocode = models.CharField(max_length=20, null=False, blank=True)
     create_at = models.DateTimeField(auto_now_add=True)
