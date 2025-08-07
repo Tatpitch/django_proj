@@ -1,12 +1,12 @@
 <{% extends "shopapp/base.html" %}
-
+{% load i18n %}
     {% block title %}
-        List products
+        {% translate "List products" %}
     {% endblock %}
 
     {% block body %}
         <div>
-        <h1>List products</h1>
+        <h1>{% translate "Products" %}</h1>
         </div>
       <div>
         {% for product in products %}
