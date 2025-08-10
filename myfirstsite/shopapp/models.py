@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.models import User
 
 
@@ -8,6 +9,8 @@ class Product(models.Model):
     '''
     class Meta:
         ordering = ["price"]
+        verbose_name = _('Product')
+        verbose_name_plural = _('Products')
     name = models.CharField(max_length=100)
     description = models.TextField(null=True, blank=True)
     price = models.DecimalField(default=0, max_digits=8,decimal_places=2)
@@ -27,6 +30,9 @@ class Order(models.Model):
     '''
         Класс, описывающий свойства заказа
         '''
+    class Mets:
+        verbose_name = _('Order')
+        verbose_name_plural = _('Orders')
     delivery_address = models.TextField(null=True, blank=True)
     promocode = models.CharField(max_length=20, null=False, blank=True)
     create_at = models.DateTimeField(auto_now_add=True)
