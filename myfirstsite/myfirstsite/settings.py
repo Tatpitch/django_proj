@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
     'shopapp.apps.ShopappConfig',
     'myauth.apps.MyauthConfig',
     'requestdataapp.apps.RequestdataappConfig',
@@ -152,4 +153,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = reverse_lazy('myauth:about-me')
 
 LOGOUT_REDIRECT_URL = reverse_lazy('myauth:about-me')
+
+REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASSES": "rest_framework.pagination.PagenumberPagination"
+}
 
