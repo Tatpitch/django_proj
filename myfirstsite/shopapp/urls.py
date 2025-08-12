@@ -7,6 +7,7 @@ from .views import (shop_index,
                     ProductUpdateView,
                     ProductDeleteView,
                     ProductViewSet,
+                    OrderViewSet,
                     OrdersListView,
                     OrderCreateView,
                     OrderDetailView,
@@ -18,6 +19,7 @@ from .views import (shop_index,
 app_name = 'shopapp'
 routers = DefaultRouter()
 routers.register("products", ProductViewSet)
+routers.register("orders", OrderViewSet)
 urlpatterns = [
     path("", shop_index, name="index"),
     path("products/", ProductsListView.as_view(), name="products_list"),

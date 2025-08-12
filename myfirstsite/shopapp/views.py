@@ -14,7 +14,7 @@ from django.contrib.auth.decorators import user_passes_test
 from rest_framework.viewsets import ModelViewSet
 from timeit import default_timer
 from .models import Product, Order
-from .serializers import ProductSerializer
+from .serializers import ProductSerializer, OrderSerializer
 from .forms import ProductForm, OrderForm
 
 
@@ -104,6 +104,12 @@ class ProductDeleteView(DeleteView):
 class ProductViewSet(ModelViewSet):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+
+
+
+class OrderViewSet(ModelViewSet):
+    queryset = Order.objects.all()
+    serializer_class = OrderSerializer
 
 
 class OrdersListView(ListView):
