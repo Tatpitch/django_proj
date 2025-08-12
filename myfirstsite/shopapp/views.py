@@ -11,8 +11,10 @@ from django.views.generic import (
     )
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.decorators import user_passes_test
+from rest_framework.viewsets import ModelViewSet
 from timeit import default_timer
 from .models import Product, Order
+from .serializers import ProductSerializer
 from .forms import ProductForm, OrderForm
 
 
@@ -97,6 +99,11 @@ class ProductDeleteView(DeleteView):
         self.object.archived = True
         self.object.save()
         return HttpResponseRedirect(success_url)
+
+
+class ProductViewSet(ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
 
 
 class OrdersListView(ListView):
