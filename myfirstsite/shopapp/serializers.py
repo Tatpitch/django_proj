@@ -3,6 +3,9 @@ from .models import Product, Order
 
 
 class ProductSerializer(serializers.ModelSerializer):
+    """
+    класс - сериализатор для модели Product
+    """
     class Meta:
         model = Product
         fields = ("pk",
@@ -18,6 +21,9 @@ class ProductSerializer(serializers.ModelSerializer):
 
 
 class OrderSerializer(serializers.ModelSerializer):
+    """
+        класс - сериализатор для модели Order
+    """
     class Meta:
         model = Order
         fields = ("delivery_address",

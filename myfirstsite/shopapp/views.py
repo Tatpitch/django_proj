@@ -102,12 +102,18 @@ class ProductDeleteView(DeleteView):
 
 
 class ProductViewSet(ModelViewSet):
+    """
+    Класс для просмиотра модели Product в Django REST framework
+    """
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
 
 
 
 class OrderViewSet(ModelViewSet):
+    """
+        Класс для просмиотра модели Order в Django REST framework
+    """
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
 
