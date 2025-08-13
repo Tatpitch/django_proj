@@ -1,4 +1,6 @@
 from rest_framework import serializers
+from rest_framework.exceptions import ValidationError
+
 from .models import Product, Order
 
 
@@ -6,6 +8,9 @@ class ProductSerializer(serializers.ModelSerializer):
     """
     класс - сериализатор для модели Product
     """
+    # Добавляем поле с валидацией
+    discount = serializers.IntegerField(min_value=0, max_value=30)
+
     class Meta:
         model = Product
         fields = ("pk",
@@ -17,6 +22,11 @@ class ProductSerializer(serializers.ModelSerializer):
                   "vegan_product",
                   "archived",
                   "create_by")
+
+    def validate(self, data):
+        if data['discount'] < 0 or data['discount'] > 30:
+            raise ValidationError("Скидка должна быть между 0 и 30.")
+        return data
 
 
 
