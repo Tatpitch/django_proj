@@ -12,7 +12,8 @@ from django.views.generic import (
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.decorators import user_passes_test
 from rest_framework.viewsets import ModelViewSet
-from rest_framework.filters import SearchFilter
+from rest_framework.filters import SearchFilter, OrderingFilter
+from django_filters.rest_framework import DjangoFilterBackend
 from timeit import default_timer
 from .models import Product, Order
 from .serializers import ProductSerializer, OrderSerializer
@@ -110,6 +111,8 @@ class ProductViewSet(ModelViewSet):
     serializer_class = ProductSerializer
     filter_backends = [
         SearchFilter,
+        DjangoFilterBackend,
+        OrderingFilter,
     ]
     search_fields = ["name", "description",]
     filterset_fields = [
@@ -119,6 +122,11 @@ class ProductViewSet(ModelViewSet):
         "discount",
         "archived",
     ]
+    ordering_fields = [
+        "name",
+        "price",
+        "discount",
+    ]
 
 
 class OrderViewSet(ModelViewSet):
@@ -127,6 +135,15 @@ class OrderViewSet(ModelViewSet):
     """
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
+    filter_backends = [
+        DjangoFilterBackend,
+
+    ]
+    # ordering_fields = [
+    #     "name",
+    #     "price",
+    #     "discount",
+    # ]
 
 
 class OrdersListView(ListView):
