@@ -111,7 +111,6 @@ class ProductViewSet(ModelViewSet):
     serializer_class = ProductSerializer
     filter_backends = [
         SearchFilter,
-        DjangoFilterBackend,
         OrderingFilter,
     ]
     search_fields = ["name", "description",]
@@ -135,15 +134,22 @@ class OrderViewSet(ModelViewSet):
     """
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
+
     filter_backends = [
         DjangoFilterBackend,
-
+        OrderingFilter,
     ]
-    # ordering_fields = [
-    #     "name",
-    #     "price",
-    #     "discount",
-    # ]
+    filterset_fields = [
+        "user",
+        "create_at",
+        "promocode",
+        "delivery_address",
+    ]
+    ordering_fields = [
+        "user",
+        "create_at",
+        "promocode",
+    ]
 
 
 class OrdersListView(ListView):

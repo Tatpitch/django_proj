@@ -10,6 +10,7 @@ class ProductSerializer(serializers.ModelSerializer):
     """
     # Добавляем поле с валидацией
     discount = serializers.IntegerField(min_value=0, max_value=30)
+    vegan_product = serializers.BooleanField(required=False, default=False)
 
     class Meta:
         model = Product
@@ -28,6 +29,7 @@ class ProductSerializer(serializers.ModelSerializer):
             raise ValidationError("Скидка должна быть между 0 и 30.")
         return data
 
+        # Метод для сохранения данных с дефолтными значениями
 
 
 class OrderSerializer(serializers.ModelSerializer):
