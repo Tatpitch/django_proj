@@ -11,12 +11,8 @@ from django.views.generic import (
     )
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.decorators import user_passes_test
-from rest_framework.viewsets import ModelViewSet
-from rest_framework.filters import SearchFilter, OrderingFilter
-from django_filters.rest_framework import DjangoFilterBackend
 from timeit import default_timer
 from .models import Product, Order
-from .serializers import ProductSerializer, OrderSerializer
 from .forms import ProductForm, OrderForm
 
 
@@ -101,55 +97,6 @@ class ProductDeleteView(DeleteView):
         self.object.archived = True
         self.object.save()
         return HttpResponseRedirect(success_url)
-
-
-class ProductViewSet(ModelViewSet):
-    """
-    Класс для просмиотра модели Product в Django REST framework
-    """
-    queryset = Product.objects.all()
-    serializer_class = ProductSerializer
-    filter_backends = [
-        SearchFilter,
-        OrderingFilter,
-    ]
-    search_fields = ["name", "description",]
-    filterset_fields = [
-        "name",
-        "description",
-        "price",
-        "discount",
-        "archived",
-    ]
-    ordering_fields = [
-        "name",
-        "price",
-        "discount",
-    ]
-
-
-class OrderViewSet(ModelViewSet):
-    """
-        Класс для просмиотра модели Order в Django REST framework
-    """
-    queryset = Order.objects.all()
-    serializer_class = OrderSerializer
-
-    filter_backends = [
-        DjangoFilterBackend,
-        OrderingFilter,
-    ]
-    filterset_fields = [
-        "user",
-        "create_at",
-        "promocode",
-        "delivery_address",
-    ]
-    ordering_fields = [
-        "user",
-        "create_at",
-        "promocode",
-    ]
 
 
 class OrdersListView(ListView):

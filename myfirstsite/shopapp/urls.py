@@ -6,8 +6,6 @@ from .views import (shop_index,
                     ProductCreateView,
                     ProductUpdateView,
                     ProductDeleteView,
-                    ProductViewSet,
-                    OrderViewSet,
                     OrdersListView,
                     OrderCreateView,
                     OrderDetailView,
@@ -15,6 +13,8 @@ from .views import (shop_index,
                     OrderDeleteView,
                     export_info_orders_to_json,
                     )
+from .api import  (ProductViewSet,
+                   OrderViewSet)
 
 app_name = 'shopapp'
 routers = DefaultRouter()
