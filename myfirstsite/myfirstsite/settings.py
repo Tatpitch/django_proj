@@ -15,6 +15,7 @@ from pathlib import Path
 from django.conf.global_settings import LOGOUT_REDIRECT_URL, MEDIA_URL, MEDIA_ROOT
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
+from drf_spectacular.settings import SPECTACULAR_DEFAULTS
 
 # from mysite.settings import BASE_DIR
 
@@ -45,6 +46,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'django_filters',
+    'drf_spectacular',
     'shopapp.apps.ShopappConfig',
     'myauth.apps.MyauthConfig',
     'requestdataapp.apps.RequestdataappConfig',
@@ -160,6 +162,14 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 10,
     "DEFAULT_FILTER_BACKENDS": [
         'django_filters.rest_framework.DjangoFilterBackend',
-    ]
+    ],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'My site Project API',
+    'DESCRIPTION': 'My site in shop app and custom auth',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,  # не включать саму схему в ответы API
 }
 
