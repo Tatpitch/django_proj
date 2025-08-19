@@ -168,7 +168,7 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'My site Project API',
-    'DESCRIPTION': 'My site in shop app and custom auth',
+    'DESCRIPTION': 'My site with shop app and custom auth',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,  # не включать саму схему в ответы API
 }

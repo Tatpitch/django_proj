@@ -2,9 +2,11 @@ from rest_framework.viewsets import ModelViewSet
 from rest_framework.filters import SearchFilter, OrderingFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from .serializers import ProductSerializer, OrderSerializer
+from drf_spectacular.utils import extend_schema
 from .models import Product, Order
 
 
+@extend_schema(description="Product views CRUD")
 class ProductViewSet(ModelViewSet):
     """
     Класс для просмиотра модели Product в Django REST framework
@@ -28,6 +30,12 @@ class ProductViewSet(ModelViewSet):
         "price",
         "discount",
     ]
+    @extend_schema(
+        summary="Get one product by ID",
+        description="**Product** info or 404 if not found",
+    )
+    def retrieve(self, request, *args, **kwargs):
+        return super().retrieve(*args, **kwargs)
 
 
 class OrderViewSet(ModelViewSet):
