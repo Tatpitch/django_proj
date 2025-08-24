@@ -1,0 +1,18 @@
+{% extends "blogapp/base.html" %}
+
+{% block title %}
+    List articles
+{% endblock %}
+
+{% block body %}
+    <h1>List articles with info</h1>
+    <ul>
+        {% for article in articles %}
+            <li>
+                <strong>{{ article.title }}</strong><br>
+                Дата публикации:{{ article.pub_date|date:"d.m.Y" }}<br>
+                Автор: {{ article.author.name }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
