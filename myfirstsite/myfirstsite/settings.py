@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 
-from django.conf.global_settings import LOGOUT_REDIRECT_URL, MEDIA_URL, MEDIA_ROOT
+from django.conf.global_settings import LOGOUT_REDIRECT_URL, MEDIA_URL, MEDIA_ROOT, INTERNAL_IPS
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.settings import SPECTACULAR_DEFAULTS
@@ -33,6 +33,9 @@ SECRET_KEY = 'django-insecure-^psoz^uncb$a*_0=p=exhc@lqd4c6qiu=#6t$p2w5ly$qb&#ue
 DEBUG = True
 
 ALLOWED_HOSTS = []
+INTERNAL_IPS = [
+    "127.0.0.1",
+]
 
 
 # Application definition
@@ -44,6 +47,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'debug_toolbar',
     'rest_framework',
     'django_filters',
     'drf_spectacular',
@@ -62,6 +66,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'debug_toolbar.middleware.DebugToolbarMiddleware',
     # 'requestdataapp.middleware.set_useragent_on_request_middleware',
     # 'requestdataapp.middleware.CountRequestsMiddleware',
     # 'requestdataapp.middleware.TrottlingMiddleware',
