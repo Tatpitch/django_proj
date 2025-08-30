@@ -158,6 +158,36 @@ LOGIN_REDIRECT_URL = reverse_lazy('myauth:about-me')
 
 LOGOUT_REDIRECT_URL = reverse_lazy('myauth:about-me')
 
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'console_format': {
+            'format': '%(asctime)s [%(levelname)s]  %(module)s %(message)s',
+            },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'console_format',
+            'level': 'INFO',  # уровень логирования, можно поменять
+        },
+    },
+    'root': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+    # 'loggers': {
+    #     'django': {
+    #         'handlers': ['console'],
+    #         'level': 'INFO',
+    #         'propagate': True,
+    #     },
+    # },
+}
+
+
 REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 10,
