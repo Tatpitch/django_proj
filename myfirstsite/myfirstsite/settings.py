@@ -32,10 +32,16 @@ SECRET_KEY = 'django-insecure-^psoz^uncb$a*_0=p=exhc@lqd4c6qiu=#6t$p2w5ly$qb&#ue
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "0.0.0.0",
+    "127.0.0.1",
+]
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
+if DEBUG:
+    import socket
+    hostname, _, ips = socket.gethostbyname_ex(socket.gethostname())
 
 
 # Application definition
