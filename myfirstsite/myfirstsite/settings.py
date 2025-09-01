@@ -149,7 +149,7 @@ LOCALE_PATHS = [
 LANGUAGES = [
     ('en', _('English')),
     ('ru', _('Russian')),
-]
+        ]
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
@@ -187,16 +187,8 @@ LOGGING = {
     'root': {
             'handlers': ['console'],
             'level': 'INFO',
-            'propagate': True,
-        },
-    # 'loggers': {
-    #     'django': {
-    #         'handlers': ['console'],
-    #         'level': 'INFO',
-    #         'propagate': True,
-    #     },
-    # },
-}
+           },
+   }
 
 
 REST_FRAMEWORK = {
