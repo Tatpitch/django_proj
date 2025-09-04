@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 
-from django.conf.global_settings import LOGOUT_REDIRECT_URL, MEDIA_URL, MEDIA_ROOT
+from django.conf.global_settings import LOGOUT_REDIRECT_URL, MEDIA_URL, MEDIA_ROOT, INTERNAL_IPS
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.settings import SPECTACULAR_DEFAULTS
@@ -32,7 +32,20 @@ SECRET_KEY = 'django-insecure-^psoz^uncb$a*_0=p=exhc@lqd4c6qiu=#6t$p2w5ly$qb&#ue
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "0.0.0.0",
+    "127.0.0.1",
+]
+INTERNAL_IPS = [
+    "127.0.0.1",
+]
+if DEBUG:
+    import socket
+    hostname, _, ips = socket.gethostbyname_ex(socket.gethostname())
+    INTERNAL_IPS.append("10.0.2.2")
+    INTERNAL_IPS.extend(
+        [ip[: ip.rfind(".")] + ".1" for ip in ips]
+    )
 
 
 # Application definition
@@ -44,6 +57,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'debug_toolbar',
     'rest_framework',
     'django_filters',
     'drf_spectacular',
@@ -62,6 +76,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'debug_toolbar.middleware.DebugToolbarMiddleware',
     # 'requestdataapp.middleware.set_useragent_on_request_middleware',
     # 'requestdataapp.middleware.CountRequestsMiddleware',
     # 'requestdataapp.middleware.TrottlingMiddleware',
@@ -135,10 +150,10 @@ LOCALE_PATHS = [
     BASE_DIR/'locale/'
     ]
 
-LANGUAGES = [
-    ('en', _('English')),
-    ('ru', _('Russian')),
-]
+# LANGUAGES = [
+#     ('en', _('English')),
+#     ('ru', _('Russian')),
+# ]
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
@@ -157,6 +172,28 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = reverse_lazy('myauth:about-me')
 
 LOGOUT_REDIRECT_URL = reverse_lazy('myauth:about-me')
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'console_format': {
+            'format': '%(asctime)s [%(levelname)s]  %(module)s %(message)s',
+            },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'console_format',
+            'level': 'INFO',  # уровень логирования, можно поменять
+        },
+    },
+    'root': {
+            'handlers': ['console'],
+            'level': 'INFO',
+           },
+   }
+
 
 REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",

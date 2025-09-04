@@ -1,3 +1,4 @@
+import logging
 from django.shortcuts import render, redirect, reverse
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden, JsonResponse
 from django.urls import reverse_lazy
@@ -15,6 +16,8 @@ from timeit import default_timer
 from .models import Product, Order
 from .forms import ProductForm, OrderForm
 
+log = logging.getLogger(__name__)
+
 
 def shop_index(request: HttpRequest):
     """
@@ -30,6 +33,8 @@ def shop_index(request: HttpRequest):
         {'name': 'cheese', 'price': 1000},
     ]
     context = {"time_running": default_timer(), "products": products}
+    log.debug("Products for shop index %s", products)
+    log.info("Rendering shop index")
     return render(request, "shopapp/shop-index.html", context=context)
 
 
