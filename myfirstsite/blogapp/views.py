@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.views.generic import ListView
+from django.views.generic import ListView, DetailView
 from .models import Article
 
 class ArticlesListView(ListView):
@@ -14,5 +14,13 @@ class ArticlesListView(ListView):
         .prefetch_related('tags')
         .defer('content')
         .order_by('-pub_date')
+        .filter(pub_date__isnull=False)
     )
     context_object_name = "articles"
+
+
+class ArticlesDetailView(DetailView):
+    """
+    Класс для вывода детальной информации о статье из БД
+    """
+    model = Article
