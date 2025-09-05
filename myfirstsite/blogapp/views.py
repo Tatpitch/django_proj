@@ -24,3 +24,4 @@ class ArticlesDetailView(DetailView):
     Класс для вывода детальной информации о статье из БД
     """
     model = Article
+    template_name = "blogapp/article-detail.html"
