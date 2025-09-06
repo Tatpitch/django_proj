@@ -20,14 +20,21 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.conf.urls.i18n import i18n_patterns
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
-
+from django.contrib.sitemaps.views import sitemap
+from.sitemap import sitemaps
 
 urlpatterns = [
     path('req/', include('requestdataapp.urls')),
     path('accounts/', include('myauth.urls')),
     path('blog/', include('blogapp.urls')),
     path('schema/', SpectacularAPIView.as_view(), name='schema'),
-    path('schema/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger')
+    path('schema/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger'),
+    path(
+        "sitemap.xml",
+        sitemap,
+        {"sitemaps": sitemaps},
+        name="django.contrib.sitemaps.views.sitemap",
+    )
 ]
 urlpatterns += i18n_patterns(
 path('admin/', admin.site.urls),
