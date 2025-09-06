@@ -52,4 +52,4 @@ class LatestArticlesFeed(Feed):
         return item.content[:200]
 
     def item_link(self, item: Article):
-        return reverse("blogapp:articles_list", kwargs={"pk": item.pk})
+        return reverse("blogapp:article_detail", kwargs={"pk": item.pk})
