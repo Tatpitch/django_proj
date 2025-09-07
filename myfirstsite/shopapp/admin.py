@@ -3,6 +3,7 @@ from django.db.models import QuerySet
 from django.http import HttpRequest
 
 from .models import Product, Order
+from .forms import OrdersCSVImportForm
 from .admin_mixins import ExportAsCSVMixin
 
 
