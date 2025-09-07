@@ -20,6 +20,9 @@ class Product(models.Model):
     archived = models.BooleanField(default=False)
     create_by = models.ForeignKey(User, on_delete=models.PROTECT)
 
+    def get_absolute_url(self):
+        return reverse("shop:product_details", kwargs={"pk": self.pk})
+
 
 
     def __str__(self) -> str:
