@@ -29,6 +29,7 @@ class ArticlesDetailView(DetailView):
     model = Article
     template_name = "blogapp/article-detail.html"
 
+
 class LatestArticlesFeed(Feed):
     title = "Blog articles (latest)"    # заголовок RSS ленты
     description = "Update on changes"
