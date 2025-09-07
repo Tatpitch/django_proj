@@ -22,7 +22,7 @@ class Product(models.Model):
     create_by = models.ForeignKey(User, on_delete=models.PROTECT)
 
     def get_absolute_url(self):
-        return reverse("shop:product_details", kwargs={"pk": self.pk})
+        return reverse("shopapp:product_details", kwargs={"pk": self.pk})
 
 
 

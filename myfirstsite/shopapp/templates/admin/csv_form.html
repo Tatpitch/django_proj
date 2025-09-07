@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block title %}
+    Import  orders
+{% endblock %}
+{% block content %}
+    <h1> Import orders</h1>
+<div>
+    <form method="post" enctype="multipart/form-data">
+     {% csrf_token %}
+        {{ form.as_p }}
+        <div class="submit-row">
+            <input type="submit" value="Upload CSV">
+        </div>
+
+    </form>
+</div>
+ {% endblock %}
