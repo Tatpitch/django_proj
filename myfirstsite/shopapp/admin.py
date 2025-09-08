@@ -1,10 +1,10 @@
 from django.contrib import admin
 from django.db.models import QuerySet
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
 from django.urls import path
-from .models import Product, Order
+from django.shortcuts import render
 from .forms import OrdersCSVImportForm
+from .models import Product, Order
 from .admin_mixins import ExportAsCSVMixin
 
 
@@ -37,28 +37,6 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
     """
     класс для подключения к адм панели модели пользователя Product
     """
-    list_display = "delivery_address", "promocode", "create_at", "user_verbose"
-    # для каждого заказа подгружаются связанные продукты
-    inlines = [
-        ProductInline,
-    ]
-
-    def get_queryset(self, request):
-        """
-        метод оптимизирующий подгрузки польователей и продуктов для заказов
-        :param request:
-        :retu rn:
-        """
-        return Order.objects.select_related("user").prefetch_related("products")
-
-
-    def user_verbose(self, obj: Order) -> str:
-        """
-        метод для вывода или first_name или username пользователя
-        :param obj:
-        :return:
-        """
-        return obj.user.first_name or obj.user.username
     actions = [
         mark_archived,
         mark_unarchived,
@@ -101,6 +79,7 @@ class ProductInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
+    change_list_template = "shopapp/orders_changelist.html"
     list_display = "delivery_address", "promocode", "create_at", "user_verbose"
     # для каждого заказа подгружаются связанные продукты
     inlines = [
@@ -123,12 +102,17 @@ class OrderAdmin(admin.ModelAdmin):
         :return:
         """
         return obj.user.first_name or obj.user.username
-    def import_csv(self, request:HttpRequest) -> HttpResponse:
+
+    def import_csv(self, request: HttpRequest) -> HttpResponse:
         form = OrdersCSVImportForm()
         context = {
             "form": form,
         }
-        return render(request, "admin/csv_form.html", context)
+        return render(
+            request,
+            "admin/csv_form.html",
+            context
+        )
 
     def get_urls(self):
         urls = super().get_urls()
@@ -139,6 +123,7 @@ class OrderAdmin(admin.ModelAdmin):
                 name="import_orders_csv",
                  )
         ]
+        return custom_urls + urls
 
 
 
