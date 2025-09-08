@@ -22,4 +22,4 @@ class OrderForm(forms.ModelForm):
 
 
 class OrdersCSVImportForm(forms.Form):
-    csv_file = forms.FileField()
+    csv_file = forms.FileField(label="Файл заказов")
