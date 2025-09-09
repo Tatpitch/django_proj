@@ -1,3 +1,5 @@
+from csv import DictReader
+from io import TextIOWrapper
 from django.contrib import admin
 from django.db.models import QuerySet
 from django.http import HttpRequest, HttpResponse
@@ -104,17 +106,27 @@ class OrderAdmin(admin.ModelAdmin):
         return obj.user.first_name or obj.user.username
 
     def import_csv(self, request: HttpRequest) -> HttpResponse:
-        form = OrdersCSVImportForm()
-        context = {
-            "form": form,
-        }
-        return render(
-            request,
-            "admin/csv_form.html",
-            context
-        )
-
-    def get_urls(self):
+        if request.method == "GET"
+            form = OrdersCSVImportForm()
+            context = {
+                "form": form,
+            }
+            return render(
+                request,
+                "admin/csv_form.html",
+                context
+            )
+        form = OrdersCSVImportForm(request.POST, request.FILES)
+        if form.is_valid():
+            csv_file = TextIOWrapper(
+                form.files["csv_file"].file,
+                encoding=request.encoding,
+            )
+            reader = DictReader(csv_file)
+            orders = [
+                Order(**row)
+                for row in reader]
+  def get_urls(self):
         urls = super().get_urls()
         custom_urls = [
             path(
