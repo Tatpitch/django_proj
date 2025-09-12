@@ -1,14 +1,18 @@
 from csv import DictReader
 from io import TextIOWrapper
+from pyexpat.errors import messages
+
 from django.contrib import admin
 from django.db.models import QuerySet
 from django.http import HttpRequest, HttpResponse
 from django.urls import path
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .forms import OrdersCSVImportForm
 from .models import Product, Order
+from django.contrib.auth import get_user_model
 from .admin_mixins import ExportAsCSVMixin
 
+User = get_user_model()
 
 class OrderInline(admin.TabularInline):
     """
@@ -81,6 +85,7 @@ class ProductInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
+    # кастомный шаблон с кнопеой загрузки CSV файла
     change_list_template = "shopapp/orders_changelist.html"
     list_display = "delivery_address", "promocode", "create_at", "user_verbose"
     # для каждого заказа подгружаются связанные продукты
@@ -106,7 +111,7 @@ class OrderAdmin(admin.ModelAdmin):
         return obj.user.first_name or obj.user.username
 
     def import_csv(self, request: HttpRequest) -> HttpResponse:
-        if request.method == "GET"
+        if request.method == "GET":
             form = OrdersCSVImportForm()
             context = {
                 "form": form,
@@ -123,16 +128,45 @@ class OrderAdmin(admin.ModelAdmin):
                 encoding=request.encoding,
             )
             reader = DictReader(csv_file)
-            orders = [
-                Order(**row)
-                for row in reader]
-  def get_urls(self):
+            for row in reader:
+                user_id = row.get('user_id')
+                delivery_address = row.get('delivery_address')
+                promocode = row.get('promocode')
+                products_list = row.get('products','')
+                try:
+                    user=User.objects.get(pk=user_id)
+                except User.DoesNotExist:
+                    self.message_user(request,
+                                      f"Пользователь с id {user_id} не найден",
+                                      level=messages.WARNING
+                    )
+                    continue
+                order = Order.objects.create(
+                    delivery_address=delivery_address,
+                    promocode=promocode,
+                    user=user,
+                )
+
+            self.message_user(request, "Data from CSX file upload")
+            return redirect("..")   # возврвт на одну страницу выше
+
+        context = {
+            "form": form,
+        }
+        return render(
+            request,
+            "admin/csv_form.html",
+            context,
+            status=400
+        )
+
+    def get_urls(self):
         urls = super().get_urls()
         custom_urls = [
             path(
                 "import-orders-csv/",
                 self.import_csv,
-                name="import_orders_csv",
+                name="import_csv",
                  )
         ]
         return custom_urls + urls
