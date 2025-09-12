@@ -1,3 +1,3 @@
-delivery_address,promocode,user_id
-"spb, Fontanka 5","tttrrr",1
-"Paris, rua Ecole 7","yyuu",2
+delivery_address,promocode,user_id,products_list
+"spb, Fontanka 45","tt",1,"cheese, butter, galett, kiwi"
+"Paris, rua Ecole 47","y3777u",3,"kiwi, chicken, bread, butter"

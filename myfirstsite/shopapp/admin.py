@@ -111,6 +111,11 @@ class OrderAdmin(admin.ModelAdmin):
         return obj.user.first_name or obj.user.username
 
     def import_csv(self, request: HttpRequest) -> HttpResponse:
+        """
+        Функция для импорта в админке заказов из csv файла
+        :param request: HttpRequest
+        :return: HttpResponse
+        """
         if request.method == "GET":
             form = OrdersCSVImportForm()
             context = {
@@ -128,26 +133,30 @@ class OrderAdmin(admin.ModelAdmin):
                 encoding=request.encoding,
             )
             reader = DictReader(csv_file)
+            created_orders = 0
             for row in reader:
                 user_id = row.get('user_id')
                 delivery_address = row.get('delivery_address')
                 promocode = row.get('promocode')
-                products_list = row.get('products','')
+                products_list = row.get('products_list','')
                 try:
                     user=User.objects.get(pk=user_id)
                 except User.DoesNotExist:
                     self.message_user(request,
                                       f"Пользователь с id {user_id} не найден",
-                                      level=messages.WARNING
                     )
                     continue
                 order = Order.objects.create(
                     delivery_address=delivery_address,
                     promocode=promocode,
                     user=user,
-                )
-
-            self.message_user(request, "Data from CSX file upload")
+                    )
+                # имена продуктов - строка, где перечислены через запятую
+                product_names = [p.strip() for p in products_list.split(',')]
+                products = Product.objects.filter(name__in=product_names)
+                order.products.set(products)
+                created_orders += 1
+            self.message_user(request, f"Data from CSX file upload - {created_orders} orders were imported")
             return redirect("..")   # возврвт на одну страницу выше
 
         context = {
