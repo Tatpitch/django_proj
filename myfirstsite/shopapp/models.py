@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.models import User
 
@@ -19,6 +20,9 @@ class Product(models.Model):
     vegan_product = models.BooleanField(default=False)
     archived = models.BooleanField(default=False)
     create_by = models.ForeignKey(User, on_delete=models.PROTECT)
+
+    def get_absolute_url(self):
+        return reverse("shopapp:product_details", kwargs={"pk": self.pk})
 
 
 

@@ -10,7 +10,7 @@
         <div>
         {% for article in articles %}
             <div>
-            <h3>{{ article.title }}</h3>
+            <h3><a href="{% url 'blogapp:article_detail' pk=article.pk %}">{{ article.title }}</a></h3>
                 <p>Дата публикации:{{ article.pub_date|date:"d.m.Y" }}</p>
                 <p>Автор: {{ article.author.name }}</p>
                 <p>Категория: {{ article.category.name }}</p>
@@ -26,6 +26,6 @@
         {% endfor %}
         </div>
     {% else %}
-        <h3>No articles yet</h3>
+        <h3>No published articles yet</h3>
     {% endif %}
 {% endblock %}

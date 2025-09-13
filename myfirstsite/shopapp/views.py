@@ -2,6 +2,7 @@ import logging
 from django.shortcuts import render, redirect, reverse
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden, JsonResponse
 from django.urls import reverse_lazy
+from django.contrib.syndication.views import Feed
 from django.views.generic import (
     TemplateView,
     ListView,
@@ -103,6 +104,22 @@ class ProductDeleteView(DeleteView):
         self.object.save()
         return HttpResponseRedirect(success_url)
 
+class LatestProductsFeed(Feed):
+    title = "Latest Products"
+    link = "/products/latest/feed/"
+    description = "Updates on the latest products in the shop."
+
+    def items(self):
+        return Product.objects.order_by('-create_at')[:5]
+
+    def item_title(self, item):
+        return item.name
+
+    def item_description(self, item):
+        return item.description
+
+    def item_link(self, item):
+        return item.get_absolute_url()
 
 class OrdersListView(ListView):
     """
