@@ -181,14 +181,14 @@ class OrderDeleteView(DeleteView):
     success_url = reverse_lazy("shopapp:orders_list")
 
 
-@method_decorator(login_required)
+@method_decorator(login_required, name='dispatch')
 class UserOrdersListView(ListView):
     model = Order
-    template_name = "shopapp/orders_list.html"
+    template_name = "shopapp/user_orders_list.html"
     context_object_name = "orders"
 
     def get_queryset(self):
-        user_id = self.kwargs.get('user')
+        user_id = self.kwargs.get('user_id')
         # Получаем пользователя или ошибку 404
         self.owner = get_object_or_404(User, pk=user_id)
         # Фильтр по пользователю для заказов
