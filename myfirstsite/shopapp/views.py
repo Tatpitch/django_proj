@@ -1,7 +1,8 @@
 import logging
-from django.shortcuts import render, redirect, reverse
+from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden, JsonResponse
 from django.urls import reverse_lazy
+from django.utils.decorators import method_decorator
 from django.contrib.syndication.views import Feed
 from django.views.generic import (
     TemplateView,
@@ -12,13 +13,14 @@ from django.views.generic import (
     DeleteView,
     )
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
-from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth.decorators import user_passes_test, login_required
 from timeit import default_timer
+from django.contrib.auth import get_user_model
 from .models import Product, Order
 from .forms import ProductForm, OrderForm
 
 log = logging.getLogger(__name__)
-
+User = get_user_model()
 
 def shop_index(request: HttpRequest):
     """
@@ -177,6 +179,26 @@ class OrderDeleteView(DeleteView):
     """
     model = Order
     success_url = reverse_lazy("shopapp:orders_list")
+
+
+@method_decorator(login_required)
+class UserOrdersListView(ListView):
+    model = Order
+    template_name = "shopapp/orders_list.html"
+    context_object_name = "orders"
+
+    def get_queryset(self):
+        user_id = self.kwargs.get('user')
+        # Получаем пользователя или ошибку 404
+        self.owner = get_object_or_404(User, pk=user_id)
+        # Фильтр по пользователю для заказов
+        return Order.objects.filter(user=self.owner)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # добавить пользователя
+        context['owner'] = self.owner
+        return context
 
 
 @user_passes_test(lambda us: us.is_staff)
