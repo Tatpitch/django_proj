@@ -4,6 +4,7 @@ from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpRes
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
 from django.contrib.syndication.views import Feed
+from django.core.cache.backends.filebased import FileBasedCache
 from django.views.generic import (
     TemplateView,
     ListView,
