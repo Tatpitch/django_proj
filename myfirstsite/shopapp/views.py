@@ -1,10 +1,16 @@
 import logging
 from django.shortcuts import render, redirect, reverse, get_object_or_404
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden, JsonResponse
+from django.http import (HttpRequest,
+                         HttpResponse,
+                         HttpResponseRedirect,
+                         JsonResponse,
+                         Http404,)
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
 from django.contrib.syndication.views import Feed
-from django.core.cache.backends.filebased import FileBasedCache
+from django.views import View
+from django.core.cache import cache
+from django.core.serializers import serialize
 from django.views.generic import (
     TemplateView,
     ListView,
@@ -200,6 +206,28 @@ class UserOrdersListView(ListView):
         # добавить пользователя
         context['owner'] = self.owner
         return context
+
+class UserOrdersExportView(View):
+    def get(self, request, user_id):
+        # пробуем получить пользователя из кеша по ключу
+        user = cache.get(f'user_{user_id}')
+        print(f'user_{user_id}')
+        if not user:
+            # Если нет в кеше, то получить из БД
+            try:
+                user = User.objects.get(pk=user_id)
+                cache.set(f'user_{user_id}', user, 300)     # кешируем на 5 мин
+            except User.DoesNotExist:
+                raise Http404(f"Пользователь с id {user_id} не найден")
+        # Получение из кеша заказов по ключу
+        cache_key = f'user_orders_{user_id}'
+        data = cache.get(cache_key)
+        if not data:
+            # Если нет в кеше, то получить из БД
+            orders = Order.objects.filter(user=user).order_by('pk')
+            data = serialize('json', orders)
+            cache.set(cache_key, data, 300)       # кешируем на 5 мин
+        return JsonResponse(data, safe=False)
 
 
 @user_passes_test(lambda us: us.is_staff)
