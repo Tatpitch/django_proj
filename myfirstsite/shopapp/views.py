@@ -208,10 +208,12 @@ class UserOrdersListView(ListView):
         return context
 
 class UserOrdersExportView(View):
+    """
+    Класс для экспорта информации о заказах выбранного пользователя
+    """
     def get(self, request, user_id):
         # пробуем получить пользователя из кеша по ключу
         user = cache.get(f'user_{user_id}')
-        print(f'user_{user_id}')
         if not user:
             # Если нет в кеше, то получить из БД
             try:
@@ -219,7 +221,7 @@ class UserOrdersExportView(View):
                 cache.set(f'user_{user_id}', user, 300)     # кешируем на 5 мин
             except User.DoesNotExist:
                 raise Http404(f"Пользователь с id {user_id} не найден")
-        # Получение из кеша заказов по ключу
+        # Получение из кеша сериализованных заказов по ключу
         cache_key = f'user_orders_{user_id}'
         data = cache.get(cache_key)
         if not data:
@@ -227,7 +229,7 @@ class UserOrdersExportView(View):
             orders = Order.objects.filter(user=user).order_by('pk')
             data = serialize('json', orders)
             cache.set(cache_key, data, 300)       # кешируем на 5 мин
-        return JsonResponse(data, safe=False)
+        return JsonResponse(data, safe=False, json_dumps_params={'indent': 2, 'sort_keys': True})
 
 
 @user_passes_test(lambda us: us.is_staff)
