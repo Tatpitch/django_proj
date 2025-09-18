@@ -1,0 +1,42 @@
+{% extends "shopapp/base.html" %}
+{% load cache %}
+
+    {% block title %}
+        User list orders
+    {% endblock %}
+
+    {% block body %}
+
+        <h1>Пользователь {{ owner.username }} выполнил следующие заказы:</h1>
+        <div>
+            Test cache: {% now "u" %}
+        </div>
+        {% cache 300 orders_list owner.pk %}
+        <p>Test cache: {% now "u" %}</p>
+
+            {% if orders %}
+                <div>
+                    {% for order in orders %}
+                        <div>
+                            <p>Order with id # {{ order.pk }}
+                            <p>Delivery address: {{ order.delivery_address }}</p>
+                            <p>Promocode: {{ order.promocode }}</p>
+                            <div>
+                                Products in order:
+                                    <ul>
+                                        {% for product in order.products.all %}
+                                            <li>{{ product.name }} for ${{ product.price }}</li>
+                                        {% endfor %}
+                                    </ul>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+             <div>У пользователя {{ owner.username }} ещё нет заказов</div>
+            {% endif %}
+        {% endcache %}
+        <div>
+          <a href="{% url 'shopapp:order_create' %}">Create a new order</a>
+        </div>
+    {% endblock %}

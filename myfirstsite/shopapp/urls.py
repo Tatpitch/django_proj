@@ -12,6 +12,8 @@ from .views import (shop_index,
                     OrderDetailView,
                     OrderUpdateView,
                     OrderDeleteView,
+                    UserOrdersListView,
+                    UserOrdersExportView,
                     export_info_orders_to_json,
                     )
 from .api import  (ProductViewSet,
@@ -35,5 +37,7 @@ urlpatterns = [
     path("orders/<int:pk>/", OrderDetailView.as_view(), name="order_details"),
     path("orders/update/<int:pk>/", OrderUpdateView.as_view(), name="order_update"),
     path("orders/<int:pk>/delete/", OrderDeleteView.as_view(), name="order_delete"),
+    path("users/<int:user_id>/orders/", UserOrdersListView.as_view(), name="user_orders_list"),
+    path("users/<int:user_id>/orders/export", UserOrdersExportView.as_view(), name="user_orders_export"),
     path("orders/get", export_info_orders_to_json, name="orders_get"),
     ]

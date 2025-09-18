@@ -1,8 +1,16 @@
 import logging
-from django.shortcuts import render, redirect, reverse
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpResponseForbidden, JsonResponse
+from django.shortcuts import render, redirect, reverse, get_object_or_404
+from django.http import (HttpRequest,
+                         HttpResponse,
+                         HttpResponseRedirect,
+                         JsonResponse,
+                         Http404,)
 from django.urls import reverse_lazy
+from django.utils.decorators import method_decorator
 from django.contrib.syndication.views import Feed
+from django.views import View
+from django.core.cache import cache
+from django.core.serializers import serialize
 from django.views.generic import (
     TemplateView,
     ListView,
@@ -12,13 +20,14 @@ from django.views.generic import (
     DeleteView,
     )
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
-from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth.decorators import user_passes_test, login_required
 from timeit import default_timer
+from django.contrib.auth import get_user_model
 from .models import Product, Order
 from .forms import ProductForm, OrderForm
 
 log = logging.getLogger(__name__)
-
+User = get_user_model()
 
 def shop_index(request: HttpRequest):
     """
@@ -177,6 +186,50 @@ class OrderDeleteView(DeleteView):
     """
     model = Order
     success_url = reverse_lazy("shopapp:orders_list")
+
+
+@method_decorator(login_required, name='dispatch')
+class UserOrdersListView(ListView):
+    model = Order
+    template_name = "shopapp/user_orders_list.html"
+    context_object_name = "orders"
+
+    def get_queryset(self):
+        user_id = self.kwargs.get('user_id')
+        # Получаем пользователя или ошибку 404
+        self.owner = get_object_or_404(User, pk=user_id)
+        # Фильтр по пользователю для заказов
+        return Order.objects.filter(user=self.owner)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # добавить пользователя
+        context['owner'] = self.owner
+        return context
+
+class UserOrdersExportView(View):
+    """
+    Класс для экспорта информации о заказах выбранного пользователя
+    """
+    def get(self, request, user_id):
+        # пробуем получить пользователя из кеша по ключу
+        user = cache.get(f'user_{user_id}')
+        if not user:
+            # Если нет в кеше, то получить из БД
+            try:
+                user = User.objects.get(pk=user_id)
+                cache.set(f'user_{user_id}', user, 300)     # кешируем на 5 мин
+            except User.DoesNotExist:
+                raise Http404(f"Пользователь с id {user_id} не найден")
+        # Получение из кеша сериализованных заказов по ключу
+        cache_key = f'user_orders_{user_id}'
+        data = cache.get(cache_key)
+        if not data:
+            # Если нет в кеше, то получить из БД
+            orders = Order.objects.filter(user=user).order_by('pk')
+            data = serialize('json', orders)
+            cache.set(cache_key, data, 300)       # кешируем на 5 мин
+        return JsonResponse(data, safe=False, json_dumps_params={'indent': 2, 'sort_keys': True})
 
 
 @user_passes_test(lambda us: us.is_staff)
