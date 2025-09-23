@@ -5,17 +5,31 @@ services:
         build:
             dockerfile: ./Dockerfile
         command:
-          - gunicorn
-          - myfirstsite.wsgi:application
-          - --bind
-          - "0.0.0.0:8000"
+          - "python"
+          - "manage.py"
+          - "runserver"
+          - "0.0.0.0:808"
         ports:
           - "8000:8080"
-        restart: always
         logging:
-          driver: "json-file"
+          driver: loki
           options:
-            max-file: "10"
-            max_size: "200k"
-        volumes:
-          - ./myfirstsite/database: /app/database
+#             loki-url: http://host.docker.internal:3100/loki/api/v1/push
+              loki-url: http://localhost:3100/loki/api/v1/push
+
+    loki:
+      image: grafana/loki:latest
+      environment:
+        TZ: ${SYSTEM_TIMEZONE:-Europe/Moscow}
+      ports:
+        - "3100:3100"
+    grafana:
+      image: grafana/grafana:latest
+      environment:
+       # Включим доступ без авторизации
+        - GF_AUTH_ANONYMOUS_ENABLED=true # Не используйте **ANONYMOUS** настройки в проде
+        # Дадим права администратора при анонимном входе
+        - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+        - TZ=${SYSTEM_TIMEZONE:-Europe/Moscow}
+      ports:
+        - "3000:3000"
