@@ -10,11 +10,13 @@ services:
           - --bind
           - "0.0.0.0:8000"
         ports:
-          - "8000:8080"
+          - "8000:8000"
         restart: always
         logging:
           driver: "json-file"
           options:
             max-file: "10"
             max-size: "200k"
+        volumes:
+          - ./myfirstsite/database:/app/database
 
