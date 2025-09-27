@@ -29,15 +29,16 @@ DATABASE_DIR.mkdir(exist_ok=True)
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-^psoz^uncb$a*_0=p=exhc@lqd4c6qiu=#6t$p2w5ly$qb&#ue'
+SECRET_KEY = getenv("DJANGO_SECRET_KEY",
+                    'django-insecure-^psoz^uncb$a*_0=p=exhc@lqd4c6qiu=#6t$p2w5ly$qb&#ue',)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = getenv("DJANGO_DEBUG", "1") == "1"
 
 ALLOWED_HOSTS = [
     "0.0.0.0",
     "127.0.0.1",
-]
+] + getenv("DJANGO_ALLOWED_HOSTS", "").split(",")   # список хостов из строки разделить по ,
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
