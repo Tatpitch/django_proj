@@ -27,6 +27,7 @@ urlpatterns = [
     path('req/', include('requestdataapp.urls')),
     path('accounts/', include('myauth.urls')),
     path('blog/', include('blogapp.urls')),
+    path('', include('mainapp.urls')),
     path('schema/', SpectacularAPIView.as_view(), name='schema'),
     path('schema/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger'),
     path(

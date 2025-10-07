@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     'myauth.apps.MyauthConfig',
     'requestdataapp.apps.RequestdataappConfig',
     'blogapp.apps.BlogappConfig',
+    'mainapp.apps.MainappConfig',
 ]
 
 MIDDLEWARE = [
