@@ -1,0 +1,17 @@
+<{% extends "mainapp/base.html" %}
+
+    {% block title %}
+        Main page
+    {% endblock %}
+
+    {% block body %}
+        <div>
+        <h1>List index</h1>
+        </div>
+      <div>
+        <a href="{% url 'shopapp:products_list' %}">Products list</a>
+      </div>
+        <div>
+            <a href="{% url 'shopapp:orders_list' %}">Orders list</a>
+        </div>
+    {% endblock %}
