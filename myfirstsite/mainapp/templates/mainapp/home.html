@@ -9,9 +9,12 @@
         <h1>List index</h1>
         </div>
       <div>
-        <a href="{% url 'shopapp:products_list' %}">Products list</a>
+          <a href="{% url 'shopapp:products_list' %}"><h3>Products list</h3></a>
       </div>
         <div>
-            <a href="{% url 'shopapp:orders_list' %}">Orders list</a>
+            <a href="{% url 'shopapp:orders_list' %}"><h3>Orders list</h3></a>
         </div>
+      <div>
+          <a href="{% url 'shopapp:index' %}"><h3>Shop index</h3></a>
+      </div>
     {% endblock %}
